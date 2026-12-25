@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>2027 Astrology and Numerology</title>
-<meta name="claude:search" content="A maker for personal 2027 Hindu astrology and numerology booklets in English and Tamil. Type a name, birth date, time and place; it works out the lagna, rasi, nakshatra, dasha and numbers, then builds a 22-page booklet to read or download as a PDF. One access code opens a package of six booklets until 31 March 2027, shown as covers in peach, cream and mint. Also called a jathagam, horoscope or year reading.">
+<meta name="claude:search" content="A maker for personal 2027 Hindu astrology and numerology booklets in English and Tamil. Type a name, birth date, time and place; it works out the lagna, rasi, nakshatra, dasha and numbers, then builds a 25-page booklet with a 2027 story to read or download as a PDF. One access code opens a package of six booklets until 31 March 2027, shown as covers in peach, cream and mint. Also called a jathagam, horoscope or year reading.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans@5.2.10/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans@5.2.10/700.css">
@@ -46,7 +46,7 @@ header p{margin:8px 0 0;color:var(--soft);max-width:70ch}
 </style>
 <header><div class="wrap">
 <h1>2027 Astrology and Numerology</h1>
-<p>RM60 package: 6 personal editions for your family and friends, each 22 pages in English and Tamil. Generate them by 31 March 2027.<br><span lang="ta">6 தனிப்பட்ட பதிப்புகள். 31 மார்ச் 2027க்குள் உருவாக்குங்கள்.</span></p>
+<p>RM60 package: 6 personal editions for your family and friends, each 25 pages in English and Tamil. Generate them by 31 March 2027.<br><span lang="ta">6 தனிப்பட்ட பதிப்புகள். 31 மார்ச் 2027க்குள் உருவாக்குங்கள்.</span></p>
 <div id="closed" hidden><h2>This package has closed</h2><p>Editions could be made until 31 March 2027. PDFs you saved are still yours to keep.</p></div>
 <form id="gate" autocomplete="off" novalidate><label for="g-code">Access code</label><div class="packrow"><input id="g-code" maxlength="16" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX"><button class="main" id="g-open">Open my package</button></div>
 <p id="g-err" role="alert" hidden></p><p>Your code comes by WhatsApp after payment. To buy: <a href="https://wa.me/60163863942">WhatsApp 016-386 3942</a>.</p><p>RM100 together with the book The Code Within (RM45).</p>
@@ -115,6 +115,7 @@ input:disabled{opacity:.6}
 .pg section{border-top:1px solid #c4ae88;padding:10px 0 14px}
 .pg h4{margin:0 0 4px;color:#8a3b26;font-size:15px;display:flex;flex-wrap:wrap;gap:0 14px;justify-content:space-between}
 .pg section p{margin:0 0 6px;overflow-wrap:anywhere}
+.pg .part{background:#8a3b2614;padding:8px 10px;margin-top:8px!important}.pg .part b{color:#8a3b26}
 .cover{text-align:center;justify-content:center;gap:6px}.cover h3{font-size:42px;overflow-wrap:anywhere;margin:0}.cover .yr{font:400 96px/1 Tinos,serif;color:#8a3b26}.cover p{margin:0!important}.cover hr{width:100%;border:0;border-top:1px solid #c4ae88;margin:8px 0}
 .toc{list-style:none;margin:0 0 12px;padding:0}.toc a{display:grid;grid-template-columns:2em minmax(0,1fr) minmax(0,1fr);gap:8px;padding:7px 0;color:#24332a;text-decoration:none;font-size:15px}.toc b{color:#8a3b26}
 .rasi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #8a3b26;margin:4px 0 14px}
@@ -252,6 +253,55 @@ const SOURCES = [
 ['Time zones / IANA','https://www.iana.org/time-zones']];
 </script>
 <script>
+// The 2027 story. For each topic: G = Guru touches its house, S = Sani does, B = both, N = neither.
+// Counted from the rasi (Moon sign), as Tamil rasi palan is. {t} is when Guru's influence runs.
+// Each entry: story en, story ta, your part en, your part ta.
+const TOPIC = [
+['Work', 'தொழில்', 10, {
+G: ['Picture a shop with its shutters half open. {t}, Guru the teacher stops outside and lifts them a little higher. People who passed by before now look in. Tradition reads this as a year when your work is noticed and advice comes from the right person.', 'பாதி திறந்த ஒரு கடையை நினைத்துப் பாருங்கள். {t} குரு என்ற ஆசிரியர் வந்து கதவை இன்னும் சற்று உயர்த்துகிறார். முன்பு கடந்து சென்றவர்கள் இப்போது உள்ளே பார்க்கிறார்கள். உங்கள் உழைப்பு கவனிக்கப்படும், நல்ல ஆலோசனை கிடைக்கும் ஆண்டு என்பது மரபு.', 'An open door is not a sale. Have one good piece of work ready to show.', 'திறந்த கதவு மட்டும் போதாது. காட்டுவதற்கு ஒரு நல்ல பணியைத் தயாராக வையுங்கள்.'],
+S: ['Picture a long flight of steps with Sani sitting halfway. He does not block the way. He asks to see what you have finished before he lets you pass. Tradition reads this as a year of slow progress at work, where careful people move ahead and shortcuts are sent back.', 'நீண்ட படிக்கட்டின் நடுவில் சனி அமர்ந்திருப்பதை நினைத்துப் பாருங்கள். அவர் வழியை அடைக்கவில்லை. முடித்த வேலையைக் காட்டச் சொல்கிறார். தொழிலில் முன்னேற்றம் மெதுவாக இருக்கும், கவனமாக உழைப்பவர் முன்னேறுவார் என்பது மரபு.', 'Finish one task fully each week, and keep a record of it.', 'வாரம் ஒரு பணியை முழுமையாக முடித்து அதைக் குறித்து வையுங்கள்.'],
+B: ['Two visitors arrive at your workplace. Sani checks every shelf and finds what is missing. {t}, Guru follows and shows how to put it right. Tradition reads this as a year that feels heavy first and rewarding later, for those who accept correction.', 'உங்கள் பணியிடத்திற்கு இரு விருந்தினர் வருகிறார்கள். சனி ஒவ்வொரு அலமாரியையும் சோதித்துக் குறையைக் காட்டுகிறார். {t} குரு வந்து அதைச் சரிசெய்யும் வழியைச் சொல்கிறார். முதலில் சுமை, பிறகு பலன் என்பது மரபு.', 'When someone corrects you, write it down before you defend yourself.', 'ஒருவர் குறையைச் சொன்னால், பதில் சொல்லும் முன் அதை எழுதி வையுங்கள்.'],
+N: ['The road to work is quiet this year. Guru and Sani are busy in other rooms, and nobody is pushing you or pulling you back. Tradition reads this as a steady year at work. What grows is mostly what you plant yourself.', 'இந்த ஆண்டு பணிக்குச் செல்லும் பாதை அமைதியாக இருக்கிறது. குருவும் சனியும் வேறு அறைகளில் இருக்கிறார்கள். உங்களைத் தள்ளுபவரும் இல்லை, இழுப்பவரும் இல்லை. தொழில் சீராக இருக்கும் ஆண்டு என்பது மரபு. நீங்கள் விதைப்பதே வளரும்.', 'Choose one skill to improve by June. Do not wait for a push.', 'ஜூன் மாதத்திற்குள் மேம்படுத்த ஒரு திறனைத் தேர்ந்தெடுங்கள். பிறர் சொல்லும் வரை காத்திருக்க வேண்டாம்.']}],
+['Money', 'பணம்', 2, {
+G: ['Imagine a clay pot in the corner of the kitchen. {t}, Guru passes by and drops in a coin, then asks what the pot is for. Tradition reads this as an easier year for income and family savings, and a good time to agree on a purpose.', 'சமையலறை மூலையில் ஒரு மண் உண்டியலை நினைத்துப் பாருங்கள். {t} குரு அதில் ஒரு காசு போட்டு, இது எதற்காக என்று கேட்கிறார். வரவும் சேமிப்பும் எளிதாகும் ஆண்டு என்பது மரபு. நோக்கத்தை முடிவு செய்ய நல்ல நேரம்.', 'Give your savings a name and a date. Money without a purpose walks away.', 'உங்கள் சேமிப்புக்கு ஒரு பெயரும் தேதியும் கொடுங்கள். நோக்கம் இல்லாத பணம் நிற்காது.'],
+S: ['Imagine Sani at your table with a notebook. He reads each bill aloud and says nothing else. Tradition reads this as a year when money moves slowly and careless spending is felt quickly. The notebook is not a punishment. It is a map.', 'உங்கள் மேசையில் சனி ஒரு நோட்டுப் புத்தகத்துடன் அமர்ந்திருக்கிறார். ஒவ்வொரு செலவையும் சத்தமாகப் படிக்கிறார். பணம் மெதுவாக வரும், கவனமில்லாத செலவு உடனே தெரியும் ஆண்டு என்பது மரபு. அந்தப் புத்தகம் தண்டனை அல்ல, வழிகாட்டி.', 'Write down every expense for thirty days. Then remove just one.', 'முப்பது நாட்கள் எல்லாச் செலவுகளையும் எழுதுங்கள். பிறகு ஒன்றை மட்டும் நீக்குங்கள்.'],
+B: ['Sani locks the cupboard and keeps the key. {t}, Guru asks him to open it, and he agrees, but only for things that matter. Tradition reads this as a year when money comes with a duty attached, and patience protects it.', 'சனி அலமாரியைப் பூட்டிச் சாவியை வைத்திருக்கிறார். {t} குரு அதைத் திறக்கச் சொல்கிறார். முக்கியமானவற்றுக்கு மட்டும் சனி சம்மதிக்கிறார். பணத்துடன் பொறுப்பும் வரும், பொறுமை அதைக் காக்கும் என்பது மரபு.', 'Before any large purchase, wait seven days and ask one honest person.', 'பெரிய செலவுக்கு முன் ஏழு நாள் காத்திருங்கள். நேர்மையான ஒருவரிடம் கேளுங்கள்.'],
+N: ['The river of money is neither high nor low. You can see the stones at the bottom. Tradition reads this as an ordinary year for money, with no great wave to ride and no great wave to fear. It is a good year to learn how the river flows.', 'பண ஆறு இந்த ஆண்டு நிரம்பியும் இல்லை, வறண்டும் இல்லை. அடியில் உள்ள கற்கள் தெரிகின்றன. பண விஷயத்தில் வழக்கமான ஆண்டு என்பது மரபு. ஆறு எப்படி ஓடுகிறது என்று அறிய நல்ல ஆண்டு.', 'Learn one money skill this year, such as keeping a simple monthly budget.', 'மாத வரவு செலவுத் திட்டம் போன்ற ஒரு பணத் திறனை இந்த ஆண்டு கற்றுக்கொள்ளுங்கள்.']}],
+['Family', 'குடும்பம்', 4, {
+G: ['There is an extra chair at the dinner table. {t}, Guru sits there and asks each person about the day. Voices that were quiet begin to speak. Tradition reads this as a warm year at home, good for gatherings and for making peace.', 'இரவு உணவு மேசையில் ஒரு கூடுதல் நாற்காலி இருக்கிறது. {t} குரு அங்கே அமர்ந்து ஒவ்வொருவரிடமும் நாள் எப்படி இருந்தது என்று கேட்கிறார். அமைதியாக இருந்தவர்கள் பேசத் தொடங்குகிறார்கள். வீட்டில் அன்பும் சமாதானமும் வளரும் ஆண்டு என்பது மரபு.', 'Be the one who asks. Eat one meal a week together without phones.', 'கேள்வி கேட்பவராக நீங்களே இருங்கள். வாரம் ஒரு வேளை கைப்பேசி இல்லாமல் சேர்ந்து உண்ணுங்கள்.'],
+S: ['Sani walks through your house and taps on the walls. He hears where the plaster is weak. Tradition reads this as a year when duties at home feel heavier, and an old matter asks to be repaired. He taps because the house is worth keeping.', 'சனி உங்கள் வீட்டில் நடந்து சுவர்களைத் தட்டிப் பார்க்கிறார். எங்கே பலவீனம் என்று அவருக்குத் தெரிகிறது. வீட்டுப் பொறுப்புகள் அதிகமாகத் தோன்றும், பழைய விஷயம் ஒன்று சரிசெய்யக் காத்திருக்கும் ஆண்டு என்பது மரபு. வீடு மதிப்புள்ளது என்பதால்தான் அவர் தட்டுகிறார்.', 'Share one duty at home that you have been carrying alone.', 'தனியாகச் சுமக்கும் ஒரு வீட்டுப் பொறுப்பைப் பகிர்ந்துகொள்ளுங்கள்.'],
+B: ['One evening there is silence at home, and Sani is in it. {t}, Guru opens a window and someone finally says what they meant. Tradition reads this as a year when a difficult talk leads to a closer family.', 'ஒரு மாலை வீட்டில் மௌனம். அந்த மௌனத்தில் சனி இருக்கிறார். {t} குரு ஒரு சன்னலைத் திறக்கிறார். ஒருவர் மனதில் இருந்ததைச் சொல்கிறார். கடினமான ஒரு பேச்சு குடும்பத்தை நெருக்கமாக்கும் ஆண்டு என்பது மரபு.', 'Begin the talk with “I may have misunderstood you.”', '“நான் தவறாகப் புரிந்திருக்கலாம்” என்று பேச்சைத் தொடங்குங்கள்.'],
+N: ['The house is calm. The lamp is lit, the door is closed, and no visitor is expected. Tradition reads this as a settled year at home. Calm is easy to overlook, so the small moments may pass without anyone noticing.', 'வீடு அமைதியாக இருக்கிறது. விளக்கு எரிகிறது, விருந்தினர் யாரும் வரவில்லை. வீட்டில் நிலையான ஆண்டு என்பது மரபு. அமைதியை நாம் கவனிக்காமல் விடுவது எளிது. சிறு தருணங்கள் தெரியாமல் கடந்து போகலாம்.', 'Take one ordinary family photo every month.', 'ஒவ்வொரு மாதமும் ஒரு சாதாரண குடும்பப் படம் எடுங்கள்.']}],
+['Study', 'கல்வி', 5, {
+G: ['A lamp is burning on the study table. {t}, Guru pulls up a chair and turns the page that has troubled you. Tradition reads this as a good year for learning, for examinations and for finding the right teacher.', 'படிக்கும் மேசையில் விளக்கு எரிகிறது. {t} குரு அருகில் அமர்ந்து உங்களுக்குக் கடினமாக இருந்த பக்கத்தைத் திருப்புகிறார். கற்பதற்கும் தேர்வுக்கும் நல்ல ஆசிரியரைக் காண்பதற்கும் ஏற்ற ஆண்டு என்பது மரபு.', 'Guru turns the page, but you must read it. Study twenty-five minutes a day.', 'குரு பக்கத்தைத் திருப்புவார், படிப்பது நீங்கள்தான். தினமும் இருபத்தைந்து நிமிடம் படியுங்கள்.'],
+S: ['Sani sets the same question again and again. The first time it feels unfair. By the fifth time, the answer comes by itself. Tradition reads this as a year when learning is slow, and what you learn stays with you.', 'சனி அதே கேள்வியை மீண்டும் மீண்டும் கேட்கிறார். முதல் முறை அநியாயமாகத் தோன்றுகிறது. ஐந்தாம் முறை பதில் தானாக வருகிறது. கற்றல் மெதுவாக இருக்கும், ஆனால் கற்றது நிலைக்கும் ஆண்டு என்பது மரபு.', 'Redo the questions you got wrong. That is where the marks are.', 'தவறாகச் செய்த கேள்விகளை மீண்டும் செய்யுங்கள். அங்கேதான் முன்னேற்றம் இருக்கிறது.'],
+B: ['A steep hill stands between you and the school gate. Sani makes you climb it. {t}, Guru walks beside you and points to the easier stones. Tradition reads this as a year of hard study with real help along the way.', 'பள்ளி வாசலுக்கு முன் ஒரு செங்குத்தான மலை. சனி உங்களை ஏறச் செய்கிறார். {t} குரு அருகில் நடந்து எளிய படிகளைக் காட்டுகிறார். கடினமான படிப்பும் உண்மையான உதவியும் சேர்ந்து வரும் ஆண்டு என்பது மரபு.', 'Ask for help early. Do not wait until the week before the exam.', 'உதவியை முன்பே கேளுங்கள். தேர்வுக்கு முந்தைய வாரம் வரை காத்திருக்க வேண்டாம்.'],
+N: ['The classroom is empty and the board is clean. No strict examiner, no famous teacher. Tradition reads this as a free year for learning. You may choose the subject, and that is harder than it sounds.', 'வகுப்பறை காலியாக இருக்கிறது, பலகை சுத்தமாக இருக்கிறது. கண்டிப்பான தேர்வாளரும் இல்லை, பெரிய ஆசிரியரும் இல்லை. சுதந்திரமாகக் கற்கும் ஆண்டு என்பது மரபு. பாடத்தை நீங்களே தேர்ந்தெடுக்கலாம்.', 'Write one question you truly want answered, and follow it for a month.', 'உண்மையில் விடை தேடும் ஒரு கேள்வியை எழுதி, ஒரு மாதம் அதைத் தொடருங்கள்.']}],
+['Wellbeing', 'நலம்', 1, {
+G: ['You wake before the alarm one morning and the air feels lighter. {t}, Guru walks with you, and people say you look rested. Tradition reads this as a year of good spirits and fresh confidence.', 'ஒரு காலை அலாரம் ஒலிக்கும் முன்பே எழுகிறீர்கள். காற்று இதமாக இருக்கிறது. {t} குரு உங்களுடன் நடக்கிறார். மனத்தெளிவும் புதிய நம்பிக்கையும் தரும் ஆண்டு என்பது மரபு.', 'The walk only counts if you wear the shoes. Move your body every day.', 'காலணி அணிந்து நடந்தால்தான் நடை. தினமும் உடலை அசையுங்கள்.'],
+S: ['Sani takes your bag, weighs it, and shakes his head. You have been carrying too much for too long. Tradition reads this as a year to slow down, to say no more often, and to respect rest as part of the work.', 'சனி உங்கள் பையை வாங்கி எடை பார்த்துத் தலையசைக்கிறார். நீண்ட நாட்களாக அதிகம் சுமக்கிறீர்கள். வேகத்தைக் குறைத்து ஓய்வை மதிக்க வேண்டிய ஆண்டு என்பது மரபு.', 'Fix your sleeping time first. No star can sleep for you.', 'முதலில் தூங்கும் நேரத்தை ஒழுங்காக்குங்கள். எந்தக் கிரகமும் உங்களுக்காகத் தூங்காது.'],
+B: ['Sani asks you to put down half of what you carry. You argue with him. {t}, Guru shows you how light the other half feels. Tradition reads this as a year when letting go brings your energy back.', 'சுமப்பதில் பாதியை இறக்கி வைக்கச் சொல்கிறார் சனி. நீங்கள் மறுக்கிறீர்கள். {t} குரு மீதிப் பாதி எவ்வளவு இலகுவானது என்று காட்டுகிறார். விடுவித்தல் மூலம் உற்சாகம் திரும்பும் ஆண்டு என்பது மரபு.', 'Drop one commitment by March, and give that hour to walking or rest.', 'மார்ச் மாதத்திற்குள் ஒரு பொறுப்பை விடுங்கள். அந்த நேரத்தை நடைக்கோ ஓய்வுக்கோ கொடுங்கள்.'],
+N: ['No one is watching what you eat or when you sleep. Guru and Sani have both looked away. Tradition reads this as an even year, neither lucky nor difficult. How you feel in December depends on what you did on ordinary Tuesdays.', 'நீங்கள் என்ன உண்கிறீர்கள், எப்போது தூங்குகிறீர்கள் என்று யாரும் பார்க்கவில்லை. குருவும் சனியும் வேறு பக்கம் திரும்பியிருக்கிறார்கள். ஏற்ற இறக்கம் இல்லாத ஆண்டு என்பது மரபு. டிசம்பரில் எப்படி உணர்வீர்கள் என்பது உங்கள் அன்றாடப் பழக்கத்தைப் பொறுத்தது.', 'Choose one healthy habit so small that you cannot refuse it.', 'மறுக்க முடியாத அளவுக்குச் சிறிய ஒரு நல்ல பழக்கத்தைத் தேர்ந்தெடுங்கள்.']}]];
+const WHEN = {a: ['From late January to June', 'ஜனவரி இறுதி முதல் ஜூன் வரை'], b: ['From late June to November', 'ஜூன் இறுதி முதல் நவம்பர் வரை'], c: ['For most of the year', 'ஆண்டின் பெரும்பகுதியில்']};
+const OPENING = {
+good: ['Guru has the louder voice in your story this year, so tradition calls it a helpful year.', 'இந்த ஆண்டு உங்கள் கதையில் குருவின் குரல் அதிகம் கேட்கிறது. உதவி கிடைக்கும் ஆண்டு என்பது மரபு.'],
+mixed: ['Both visitors speak in turn, so tradition calls it a mixed year, with help in one room and homework in another.', 'இருவரும் மாறி மாறிப் பேசுகிறார்கள். ஓர் அறையில் உதவி, இன்னோர் அறையில் உழைப்பு. கலவையான ஆண்டு என்பது மரபு.'],
+slow: ['Sani has the louder voice in your story this year, so tradition calls it a year of effort that builds strength.', 'இந்த ஆண்டு உங்கள் கதையில் சனியின் குரல் அதிகம் கேட்கிறது. உழைப்பால் வலிமை பெறும் ஆண்டு என்பது மரபு.']};
+function storySections(c) {
+  const at = (n, from, asp) => [1, ...asp].some(a => (from + a - 1) % 12 === (c.moon + n - 1) % 12);
+  const got = TOPIC.map(([en, ta, n, T]) => {
+    const g1 = at(n, 3, [5, 7, 9]), g2 = at(n, 4, [5, 7, 9]), s = at(n, 11, [3, 7, 10]), g = g1 || g2;
+    const k = g && s ? 'B' : g ? 'G' : s ? 'S' : 'N', w = WHEN[g1 && g2 ? 'c' : g1 ? 'a' : 'b'], x = T[k];
+    return {k, sec: [en, ta, x[0].replace('{t}', (m, i) => i ? w[0][0].toLowerCase() + w[0].slice(1) : w[0]).replace(/([.!?] )([a-z])/g, (m, p, q) => p + q.toUpperCase()), x[1].replace('{t}', w[1]), x[2], x[3]]};
+  });
+  const g = got.filter(x => x.k === 'G').length, s = got.filter(x => x.k === 'S').length, o = OPENING[g > s ? 'good' : s > g ? 'slow' : 'mixed'];
+  const M = SIGN[c.moon], hG = mod(4 - c.moon, 12), hS = mod(11 - c.moon, 12), child = 2027 - c.Y < 13, P = PL[c.dasha.filter(d => d.from < Date.UTC(2027, 0, 1)).pop().p];
+  return [['The two visitors', 'இரு விருந்தினர்', `On the first morning of 2027, two visitors come to the house of ${M[1]}. Guru, the kind teacher, spends most of the second half of the year in the room of ${HOUSE[hG][0]}. Sani, the strict one, spends most of the year in the room of ${HOUSE[hS][0]}. Behind them plays the music of your ${P[0]} period, with its theme of ${P[4]}. ${o[0]}${child ? ' A parent can read this story aloud.' : ''}`,
+    `2027 முதல் நாள் காலை உங்கள் ராசி வீட்டிற்கு (${M[2]}) இரு விருந்தினர் வருகிறார்கள். அன்பான ஆசிரியர் குரு, ஆண்டின் பிற்பாதியில் பெரும்பாலும் இருக்கும் அறை: ${HOUSE[hG][1]}. கண்டிப்பான சனி, ஆண்டின் பெரும்பகுதியில் இருக்கும் அறை: ${HOUSE[hS][1]}. பின்னணியில் ஒலிக்கும் இசை: ${P[1]} தசை (${P[5]}). ${o[1]}${child ? ' பெற்றோர் இந்தக் கதையை வாசித்துக் காட்டலாம்.' : ''}`,
+    'Visitors bring a signal. You still cook the meal.', 'விருந்தினர் ஒரு குறிப்பைத் தருகிறார்கள். சமைப்பது நீங்கள்தான்.'], ...got.map(x => x.sec)];
+}
+</script>
+<script>
 // Calculations and the 22 pages of one edition.
 const mod = (x, n) => ((x % n) + n) % n, D = 864e5, RAD = Math.PI / 180;
 const ayan = t => 23.85306 + (t - Date.UTC(2000, 0, 1, 12)) / D / 365.25 * 0.0139689; // Lahiri, linear
@@ -339,6 +389,11 @@ function buildEdition(v, made) {
     [`2027 brings ${c.py}: ${py[0]}`, `2027 எண் ${c.py}: ${py[1]}`, `Your Personal Year is ${c.py}. ${py[4]}`, `உங்கள் தனிப்பட்ட ஆண்டு எண் ${c.py}. ${py[5]}`],
     ['What counts as change?', 'மாற்றத்தை எப்படி அறிவது?', 'Pick one result you can see or count, and write it down in January. The numbers are reminders, not causes. Your choices do the work.', 'பார்க்கவோ எண்ணவோ முடிந்த ஒரு விளைவை ஜனவரியில் எழுதுங்கள். எண்கள் நினைவூட்டல்கள் மட்டுமே. மாற்றம் உங்கள் தேர்வுகளால் வருகிறது.']]);
 
+  const st = storySections(c);
+  page('Your 2027 story', 'உங்கள் 2027 கதை', st.slice(0, 2));
+  page('Story: money and family', 'கதை: பணமும் குடும்பமும்', st.slice(2, 4));
+  page('Story: study and wellbeing', 'கதை: கல்வியும் நலமும்', st.slice(4, 6));
+
   const deg = x => `${Math.floor(x % 30)}°${String(Math.floor(x % 1 * 60)).padStart(2, '0')}′`;
   const hs = p => c.house(Math.floor(c.lon[p] / 30)), hj = hs(4), hsn = hs(6);
   page('Your Vedic chart', 'உங்கள் ஜாதகம்', [
@@ -424,7 +479,7 @@ function buildEdition(v, made) {
     ['My measure of change', 'என் மாற்றத்தின் அளவுகோல்', 'At the end of the year, I will ask who I helped, what I finished and which moments I remember. My choices give these numbers meaning.', 'ஆண்டின் முடிவில் யாருக்கு உதவினேன், எதை முடித்தேன், எந்தத் தருணங்கள் நினைவில் நிற்கின்றன என்று கேட்பேன். என் தேர்வுகளே இந்த எண்களுக்குப் பொருள் தருகின்றன.']]);
 
   page('Sources and terms', 'ஆதாரங்களும் சொற்களும்', [
-    ['Terms', 'சொற்கள்', 'Lagna means rising sign. Rasi here means Moon sign. Nakshatra means lunar mansion. Lahiri is the sidereal reference used. Houses are whole signs.', 'லக்னம் என்பது உதய ராசி. இங்கு ராசி என்பது சந்திர ராசி. நட்சத்திரம் என்பது சந்திரன் இருக்கும் விண்பகுதி. லாஹிரி அயனாம்சம் பயன்படுத்தப்பட்டது.'],
+    ['Terms', 'சொற்கள்', 'Lagna means rising sign. Rasi here means Moon sign. Nakshatra means lunar mansion. Lahiri is the sidereal reference used. Houses are whole signs. The 2027 story counts from the rasi.', 'லக்னம் என்பது உதய ராசி. இங்கு ராசி என்பது சந்திர ராசி. நட்சத்திரம் என்பது சந்திரன் இருக்கும் விண்பகுதி. லாஹிரி அயனாம்சம் பயன்படுத்தப்பட்டது. 2027 கதை ராசியிலிருந்து எண்ணப்படுகிறது.'],
     ['Independent reading', 'தனிப்பட்ட கணக்கு', 'The positions are computed estimates and have not been checked by an astrologer. Modern numerology is separate from Hindu Jyotisha.', 'இவை கணினி வழித் தோராயக் கணக்குகள். ஜோதிடர் சரிபார்க்கவில்லை. நவீன எண் கணிதமும் இந்து ஜோதிடமும் வெவ்வேறானவை.'],
     ['Scope', 'வரம்பு', 'This reading is for self-reflection and entertainment and is not medical, legal, financial or psychological advice.', 'இந்த வாசிப்பு சுயசிந்தனைக்கும் பொழுதுபோக்கிற்கும் மட்டுமே. இது மருத்துவ, சட்ட, நிதி அல்லது உளவியல் ஆலோசனை அல்ல.']], {src: SOURCES});
 
@@ -480,7 +535,7 @@ function drawSlots() {
   $('count').textContent = ready ? `${used} of ${MAX} editions made.` + (used >= MAX ? ' This package is full.' : ' Generate the rest by 31 March 2027.') : 'Opening the package…';
   $('newpack').hidden = !(ready && pack.length && $('confirm').hidden);
 }
-const sect = (s, x) => `<section><h4><span>${esc(s[0])}</span><span lang="ta">${esc(s[1])}</span></h4><p>${esc(s[2])}</p><p lang="ta">${esc(s[3])}</p></section>`;
+const sect = (s, x) => `<section><h4><span>${esc(s[0])}</span><span lang="ta">${esc(s[1])}</span></h4><p>${esc(s[2])}</p><p lang="ta">${esc(s[3])}</p>${s[4] ? `<p class="part"><b>Your part.</b> ${esc(s[4])}<br><span lang="ta"><b>உங்கள் பங்கு.</b> ${esc(s[5])}</span></p>` : ''}</section>`;
 const RING = [11, 0, 1, 2, 10, -1, 3, 9, 4, 8, 7, 6, 5]; // South Indian layout, -1 is the centre
 function drawBook() {
   const e = pack.find(x => x.id === openId) || SAMPLE; openId = e.id; ed = buildEdition(e.v, e.made); ed.fam = e === SAMPLE ? '' : family;
@@ -594,7 +649,7 @@ function paint(cv, i, links) {
   text(`${ed.name}  /  2027`, 34, 34, 10.5, SANS, {b: 1, c: RUST, max: 400}); text(String(i + 1).padStart(2, '0'), W - 34, 34, 11, SANS, {b: 1, a: 'right'}); rule(50);
   if (i === 1) {
     text('Contents', 34, 95, 33, SERIF); text('உள்ளடக்கம்', 282, 95, 19, TAM, {b: 1, c: RUST});
-    ed.pages.forEach((p, k) => { const y = 133 + k * 33; text(String(k + 3).padStart(2, '0'), 34, y, 11.5, SANS, {b: 1, c: RUST}); text(p.en, 72, y, 14, SANS, {max: 200}); text(p.ta, 284, y, 12.5, TAM, {max: 232}); links.push([34, y - 18, w, 28, k + 3]); }); return;
+    ed.pages.forEach((p, k) => { const y = 133 + k * 633 / ed.pages.length; text(String(k + 3).padStart(2, '0'), 34, y, 11.5, SANS, {b: 1, c: RUST}); text(p.en, 72, y, 14, SANS, {max: 200}); text(p.ta, 284, y, 12.5, TAM, {max: 232}); links.push([34, y - 17, w, 25, k + 3]); }); return;
   }
   const p = ed.pages[i - 2], n = p.s.length;
   text(p.en, 34, 94, 32, SERIF, {max: w}); text(p.ta, 34, 126, 20, TAM, {b: 1, c: RUST, max: w});
@@ -604,12 +659,13 @@ function paint(cv, i, links) {
     p.boxes.forEach((b, k) => { const x = x0 + pos[k][1] * s, y = y0 + pos[k][0] * s; g.strokeStyle = RUST; g.strokeRect(x, y, s, s); text(b.s, x + 7, y + 18, 11, TAM, {c: RUST, max: s - 14}); for (let r = 0; r < b.p.length; r += 3) text(b.p.slice(r, r + 3).join('  '), x + s / 2, y + 48 + r / 3 * 22, 16, TAM, {b: 1, a: 'center', max: s - 10}); });
     text(ed.ta, mid, y0 + 2 * s - 2, 24, TAM, {a: 'center', b: 1, max: 2 * s - 20}); text('ராசி', mid, y0 + 2 * s + 26, 15, TAM, {a: 'center', c: RUST}); y0 += 4 * s + 22;
   }
-  let z = 14, rows, tot; // shrink only if a page is too full
-  do { rows = p.s.map(s => [wrap(s[2], w, z, SANS), wrap(s[3], w, z - .3, TAM)]); tot = rows.reduce((a, r) => a + 30 + r[0].length * z * 1.35 + 5 + r[1].length * z * 1.48, 0); } while (tot + n * 8 > bottom - y0 && (z -= .25) > 9);
+  let z = 14, rows, tot, pH; // shrink only if a page is too full
+  do { rows = p.s.map(s => [wrap(s[2], w, z, SANS), wrap(s[3], w, z - .3, TAM), s[4] ? wrap('Your part. ' + s[4], w - 20, z, SANS) : [], s[4] ? wrap('உங்கள் பங்கு. ' + s[5], w - 20, z - .3, TAM) : []]); const ph = r => r[2].length ? 26 + r[2].length * z * 1.35 + r[3].length * z * 1.48 : 0; tot = rows.reduce((a, r) => a + 30 + r[0].length * z * 1.35 + 5 + r[1].length * z * 1.48 + ph(r), 0); pH = ph; } while (tot + n * 8 > bottom - y0 && (z -= .25) > 9);
   const gap = Math.min(48, (bottom - y0 - tot) / n); let y = y0;
   p.s.forEach((s, k) => { rule(y); text(s[0], 34, y + 23, 12.5, SANS, {b: 1, c: RUST, max: 240}); text(s[1], 284, y + 23, 11.5, TAM, {b: 1, c: RUST, max: 232}); let q = y + 30 + z * .95;
     for (const l of rows[k][0]) { text(l, 34, q, z, SANS); q += z * 1.35; } q += 5; for (const l of rows[k][1]) { text(l, 34, q, z - .3, TAM); q += z * 1.48; }
-    y += 30 + rows[k][0].length * z * 1.35 + 5 + rows[k][1].length * z * 1.48 + gap; });
+    if (s[4]) { q += 4 - z * .5; g.fillStyle = 'rgba(138,59,38,.09)'; g.fillRect(34, q - 6, w, pH(rows[k]) - 8); q += z + 2; rows[k][2].forEach((l, i) => { text(l, 44, q, z, SANS); if (!i) text('Your part.', 44, q, z, SANS, {c: RUST}); q += z * 1.35; }); q += 3; rows[k][3].forEach((l, i) => { text(l, 44, q, z - .3, TAM); if (!i) text('உங்கள் பங்கு.', 44, q, z - .3, TAM, {c: RUST}); q += z * 1.48; }); }
+    y += pH(rows[k]) + 30 + rows[k][0].length * z * 1.35 + 5 + rows[k][1].length * z * 1.48 + gap; });
   p.src?.forEach((s, k) => { const x = k % 2 ? 284 : 34, yy = 700 + (k >> 1) * 22; text(s[0], x, yy, 10.5, SANS, {b: 1, c: RUST, max: 234}); links.push([x, yy - 13, 234, 19, s[1]]); });
   rule(770); text('Contents  /', 34, 796, 10.5, SANS, {b: 1}); text('உள்ளடக்கம்', 106, 796, 10.5, TAM, {b: 1}); links.push([34, 780, 160, 24, 2]);
 }
