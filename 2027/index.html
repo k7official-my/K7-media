@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2027 Astrology and Numerology</title>
+<meta name="claude:search" content="A maker for personal 2027 Hindu astrology and numerology booklets in English and Tamil. Type a name, birth date, time and place; it works out the lagna, rasi, nakshatra, dasha and numbers, then builds a 22-page booklet to read or download as a PDF. One access code opens a package of six booklets until 31 March 2027, shown as covers in peach, cream and mint. Also called a jathagam, horoscope or year reading.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans@5.2.10/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans@5.2.10/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tamil@5.2.6/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tamil@5.2.6/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/tinos@5.2.6/400.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#26382d,#121a15);--on:#fff0df;--soft:#c9d6c8;--panel:light-dark(#fffdf6,#1f2b23);--ink:light-dark(#24332a,#f3ecdd);--mute:light-dark(#56645a,#b9c4b8);--rust:light-dark(#8a3b26,#f0a283);--line:light-dark(#c9b793,#4c5b4f);--field:light-dark(#fff,#141d17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--on);font:16px/1.55 "Noto Sans","Noto Sans Tamil",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Tinos,"Noto Sans Tamil",serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+[lang=ta]{font-family:"Noto Sans Tamil","Noto Sans",sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}
+button,input,select{font:inherit;font-size:16px;min-height:46px;border-radius:6px}
+button{cursor:pointer;border:1px solid transparent;padding:8px 18px;font-weight:700}
+:focus-visible{outline:3px solid #e0803f;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.fam{max-width:420px;margin-top:20px}header form#gate{display:block;margin-top:22px;max-width:620px}#gate .packrow{margin-top:4px}#g-code{flex:1 1 220px;margin:0!important;letter-spacing:.08em;font-weight:700}header a{color:#ffd9a8}#g-err{color:#ffc2ad;font-weight:700}#closed{margin-top:22px}#closed h2{font-size:32px}
+.fam span{color:var(--soft)!important}
+header{padding:30px 0 26px}
+header h1{font-size:clamp(34px,5vw,52px)}
+header p{margin:8px 0 0;color:var(--soft);max-width:70ch}
+.slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:24px;max-width:860px}
+.slot{aspect-ratio:55/76;padding:10px 8px;border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#26382d;min-height:0;font-weight:400;width:100%;overflow:hidden}
+.slot b{font:400 clamp(16px,2.1vw,26px)/1.1 Tinos,"Noto Sans Tamil",serif;overflow-wrap:anywhere;max-height:3.4em;overflow:hidden}
+.slot i{font:400 clamp(24px,4.6vw,56px)/1.15 Tinos,serif;color:#8a3b26}
+.slot small{font-size:13px;line-height:1.3}
+.slot.empty{background:none!important;border:1px dashed var(--soft);color:var(--soft)}
+.slot.empty i{color:var(--soft)}
+.slot[aria-pressed=true]{outline:3px solid #e0803f;outline-offset:3px}
+.packrow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:16px}
+.ghost{background:none;color:inherit;border-color:currentColor;font-weight:400}
+@media(max-width:620px){.slots{overflow-x:auto;scroll-snap-type:x proximity;grid-template-columns:repeat(6,112px);gap:10px;padding:5px}.slot{scroll-snap-align:start}.slot b{font-size:15px}.slot i{font-size:32px}}
+</style>
+<header><div class="wrap">
+<h1>2027 Astrology and Numerology</h1>
+<p>RM60 package: 6 personal editions for your family and friends, each 22 pages in English and Tamil. Generate them by 31 March 2027.<br><span lang="ta">6 தனிப்பட்ட பதிப்புகள். 31 மார்ச் 2027க்குள் உருவாக்குங்கள்.</span></p>
+<div id="closed" hidden><h2>This package has closed</h2><p>Editions could be made until 31 March 2027. PDFs you saved are still yours to keep.</p></div>
+<form id="gate" autocomplete="off" novalidate><label for="g-code">Access code</label><div class="packrow"><input id="g-code" maxlength="16" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX"><button class="main" id="g-open">Open my package</button></div>
+<p id="g-err" role="alert" hidden></p><p>Your code comes by WhatsApp after payment. To buy: <a href="https://wa.me/60163863942">WhatsApp 016-386 3942</a>.</p><p>RM100 together with the book The Code Within (RM45).</p>
+<p>The names and birth details you type stay on this phone or computer. They are not sent to the seller.</p>
+<button type="button" class="ghost" id="g-owner" hidden>Owner: open my own package</button></form>
+<div id="pack" hidden>
+<label class="fam">Family name <span>(optional, printed on every cover)</span><input id="p-family" maxlength="40" autocomplete="off" placeholder="Such as Nathan" disabled></label>
+<div class="slots" id="slots" role="group" aria-label="Editions in this package"></div>
+<div class="packrow"><span id="count" role="status">Opening your pack…</span>
+<button class="ghost" id="newpack" hidden>Delete saved details</button>
+<span id="confirm" hidden><span id="ctext"></span> <button class="ghost" id="yespack">Delete</button> <button class="ghost" id="nopack">Keep</button></span></div>
+</div></div></header>
+
+<style>
+#maker{background:var(--panel);color:var(--ink);padding:30px 0}
+#maker h2{font-size:32px;margin-bottom:16px}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:34px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;align-content:start}
+label{display:block;font-weight:700;font-size:15px}label span{font-weight:400;color:var(--mute)}
+input:not([type=checkbox]),select{display:block;width:100%;margin-top:4px;padding:8px 11px;border:1px solid var(--line);background:var(--field);color:var(--ink)}
+input:disabled{opacity:.6}
+.full{grid-column:1/-1}
+.tick{display:flex;gap:10px;align-items:center;font-weight:400}.tick input{width:22px;height:22px;min-height:0;accent-color:#8a3b26}
+#custom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.main{background:#8a3b26;color:#fff}.main:disabled{opacity:.5;cursor:default}
+#err{color:var(--rust);font-weight:700;margin:0}
+#check dl{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);margin:0}
+#check dt,#check dd{margin:0;padding:8px 0;border-top:1px solid var(--line)}#check dt{color:var(--mute)}#check dd{font-weight:700}
+#check p{margin:12px 0 0;font-size:15px}
+@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){form,#custom{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="maker" hidden><div class="wrap cols">
+<div><h2 id="ftitle">Make an edition</h2>
+<form id="form" autocomplete="off" novalidate>
+<label>Name in English<input id="f-name" maxlength="40"></label>
+<label>Name in Tamil <span>(optional)</span><input id="f-ta" lang="ta" maxlength="40"></label>
+<label>Birth date<input id="f-date" type="date" min="1920-01-01" max="2026-12-31"></label>
+<label>Birth time<input id="f-time" type="time"></label>
+<label class="tick full"><input id="f-unknown" type="checkbox"> Birth time is not known</label>
+<label class="full">Birth place<select id="f-place"></select></label>
+<div id="custom" class="full" hidden>
+<label class="full">Town and country<input id="f-pname" maxlength="50"></label>
+<label>Latitude <span>(south is minus)</span><input id="f-lat" inputmode="text" placeholder="4.30"></label>
+<label>Longitude <span>(west is minus)</span><input id="f-lon" inputmode="text" placeholder="101.15"></label>
+<label>Hours from UTC at birth<input id="f-utc" inputmode="text" placeholder="7.5"></label></div>
+<p id="err" class="full" role="alert" hidden></p>
+<div class="full packrow" style="margin:0"><button class="main" id="make" disabled>Generate edition</button><button type="button" class="ghost" id="cancel" hidden>Cancel correction</button></div>
+</form></div>
+<aside id="check"><h2>Check first</h2><dl id="facts"></dl><p id="warn"></p></aside>
+</div></section>
+
+<style>
+#reader{padding:32px 0 48px}
+.rhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.rhead h2{font-size:32px}.rhead p{margin:4px 0 0;color:var(--soft)}
+.rhead div:last-child{display:flex;flex-wrap:wrap;gap:10px}
+#book{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:18px}
+.pg{color:#24332a;padding:20px 22px;border-radius:3px;display:flex;flex-direction:column;scroll-margin-top:12px}
+.pg.c0,.slot.c0{background:#fff0df}.pg.c1,.slot.c1{background:#fff8da}.pg.c2,.slot.c2{background:#eaf4e7}
+.pg .top,.pg .foot{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:#8a3b26;border-bottom:1px solid #c4ae88;padding-bottom:8px}
+.pg .top span:last-child{color:#24332a}.pg .top span:first-child{overflow-wrap:anywhere}
+.pg .foot{margin-top:auto;border:0;border-top:1px solid #c4ae88;padding:4px 0 0}
+.pg a{color:#8a3b26}.pg .foot a{padding:10px 0;color:#24332a;text-decoration:none}
+.pg h3{font-size:32px;margin-top:16px}.pg h3+p{margin:4px 0 14px;color:#8a3b26;font-weight:700;font-size:18px}
+.pg section{border-top:1px solid #c4ae88;padding:10px 0 14px}
+.pg h4{margin:0 0 4px;color:#8a3b26;font-size:15px;display:flex;flex-wrap:wrap;gap:0 14px;justify-content:space-between}
+.pg section p{margin:0 0 6px;overflow-wrap:anywhere}
+.cover{text-align:center;justify-content:center;gap:6px}.cover h3{font-size:42px;overflow-wrap:anywhere;margin:0}.cover .yr{font:400 96px/1 Tinos,serif;color:#8a3b26}.cover p{margin:0!important}.cover hr{width:100%;border:0;border-top:1px solid #c4ae88;margin:8px 0}
+.toc{list-style:none;margin:0 0 12px;padding:0}.toc a{display:grid;grid-template-columns:2em minmax(0,1fr) minmax(0,1fr);gap:8px;padding:7px 0;color:#24332a;text-decoration:none;font-size:15px}.toc b{color:#8a3b26}
+.rasi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #8a3b26;margin:4px 0 14px}
+.rasi div{aspect-ratio:1;border:1px solid #c4ae88;padding:4px;font-size:13px;line-height:1.25;overflow:hidden}.rasi div b{color:#8a3b26;display:block}
+.rasi .mid{grid-column:2/4;grid-row:2/4;display:flex;align-items:center;justify-content:center;text-align:center;font:400 22px/1.2 Tinos,"Noto Sans Tamil",serif}
+.src a{display:block;padding:6px 0;font-size:14px;font-weight:700}
+footer{border-top:1px solid #5b6d60;padding:18px 0 34px;color:var(--soft);font-size:14px}footer p{margin:0 0 6px;max-width:80ch}
+@media(max-width:480px){.rasi div{padding:3px 2px;font-size:12px}.rasi div b{font-size:10.5px;letter-spacing:-.02em}}
+</style>
+<section id="reader"><div class="wrap">
+<div class="rhead"><div><h2 id="rname"></h2><p id="rnote"></p></div>
+<div><button class="ghost" id="fix" hidden>Correct details</button><button class="main" id="pdf" hidden>Download PDF</button></div></div>
+<p id="pdfmsg" role="status" hidden></p>
+<div id="book"></div>
+</div></section>
+<footer><div class="wrap"><p>For self-reflection and entertainment. Not medical, legal, financial or psychological advice.</p><p lang="ta">சுயசிந்தனைக்கும் பொழுதுபோக்கிற்கும் மட்டுமே. மருத்துவ, சட்ட, நிதி அல்லது உளவியல் ஆலோசனை அல்ல.</p><p id="where"></p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script>
+// Fingerprints of the access codes. The codes themselves are not here.
+const CODE_HASHES = ["000680033fcf41915789e2eb1e0bffff7797f76e6fd211db2f0d8a943c9db4cd","0111945e40e61796fca389a7b0ea49339b44531112f5440d47cf6d7cbabd1e43","0663136d524ef9c4d720905e7822198822d77f64ebd91a3ec5d3ef3fd52f6144","0a578798bd12f7c66f7de302ea29bced4ca2f169d95e3b3f7e1ff3a66c672c8f","0a5cde91c765bb7defbe9b5f0cfe83179a9301188fdd559fb44ddcb514eb2d88","0ac468d4b286dc08678b9860dcecf24f82698efcf7866b2321c3e5c37eda2a97","0ac81f8866814517e735ccb2da5bff6f906f9cac84502e034bed27484b81443e","0e4be51c9f7aa2e9fb050d3392f5101de62e482e70024d5040899cc949ad211c","0ee810e5cb556423be1a236b23aa0154660c2499de2d8ceb02c4f6ee639f998c","0fffa57612247c70f505054c021d3e3b82fcafc28d300c80346daf21a26efe8e","11523d0c73a6df2679b9376ca483268e33c272a02f5293abd8994351ff1add9b","124ac96609b0e2c93092f65e2099602a4c87214a26f8ae161db6e130b5e50828","158de6b63313cde0440936297aae23e03d3f82ac6782e9ba927fc39545561d95","16b45d306878df7effa657735510199a39e6d5789d2a209be45a21547d7d185d","19cf9d9bc16f3b54aa513955fb4331565d820c1326734fd1950489a447c8c5ec","1b473874021ee3bc191c60d631971de445cc9aacddcc9e61eecef96923a66875","1baced02087381da61c75b5993b4c428e6c8c64b7d4263d67426fc8a35a70d24","1d32d69e9d85c7c5cf410b7e55cc1acc316b796180196ee67d9090beb091a674","1d5b43e6811e2acdeec83fe9c1a155905d2d542040508ed79430116f4abf9e52","1d822be4c4676503ec0e4e951fc87a9b8f31e450db02563363072ecddda3b1de","1dcd3f0953f8e798cf2d619bf096e9345f19f177d528e0d94b9847929ed764d5","202d9c29304496ab03307d67fc2eaad5e92fa717909c404772e9e18bfa82f57c","211a239dfd75876cfe7bec4a0b09d64f38fed845dbe4c7c83f61e55aa937ff0e","21b56a2bb15231258af72ba11829d3d2cae9a5e3f7b2dff0cd231b394593639e","23c1ac4bab7d2a242e4392e2d6caefd74d8ca460a85ccf530223d955d17bd147","24b17c8ba0cdfb9a8ab02b7933cbebb626f43c0565a8b8da7ac0bc9d0194255e","25e89e481a121ca79b7f0dcd90e83cf7e1d3c4a418fb02e44f631023f49ab3ea","2843abc5712af5c8e9fd52fe666a0e75ef66724eedca31ebfac74f55876805cc","29df592ff6be44f1817d46decb6c60b565e9b2c795c807c1fcc85a6654168be8","2c938a8d545bb09d64266068b97bdd5315df12d29e807cc1fc14afc7f37c935a","2cb7990ac8462cb589b71a4dfb017a74dbcee14749fe453d287d673f5b8b4b01","2d0136b0751af2927c6b64539a04e1d282e44322254e9286150b87e91d0889cf","2eeba339925c8ecc23ccbd1185fcf142082abdafe95049d2f4ac8d72966826c1","2fb9ae40b7f227e823b452995a16e2f9c53deb7d7ce9f365f534aa94f57feed5","2ffd9ff434762c63af0878256a07d81a9494d18d24f0f373af59039680bd44a6","31df15753767255bad784f209d99830a44f02bee0b81bfd70f8412f967cc3c2f","32bfe6df48bb47c88a630dbc4c1dd036f6093eac0018183b94d0c3389f916bd1","34237c6e10c74d861af6d0ab779e5897ca08efe39edda3468d6896af49ce25a9","347875c71e2a856ebc6c8cd6f90d25b3d7a91d5ad24f41cb393ff00996c02f59","34a036ee3d84d07c6d4242921609ab4ca886305d4317787352b618345996b3c8","34c77bcbb7796eb3e1a22fb2d275a9bd1d26c762fac67e8841e17ad48f3dcb82","3661d2b8b6f9d8d8fa728b027893207c994585addafc7ae760603efb829ce640","37f4632322dd9a4a4c74936ea0a31eb96ad52ea444c218def356277a63f1e472","38ce390abcb66767add960c2b61d61434014505b7f2ab61a41e9761822503bec","3a8b47cd493b6aefa1843f9a2f40ac98dcd1ee31f47570122f7a6862316717c9","3a9a280bca555ffbe58620e745dd39cbf023255381f3f6eb4ae33e08c9b867f4","419bed21643e295b90f3f5c9b79c2d4b58e2d3fcf50705f2b6c7b191d6b1c582","41e6d5020d5a4a82b38e61ae2eda553a6592b0948563e88b01e62b11fc0da964","42d90bbb6e2405ba49699e62eba6b1bb7727ce9376f5bb79cb9242315689504e","4506bfee1e5609875a78a46a6029219160a4f3c6da8b367c3af75957bcd4e99a","4700f35580ce33974fb6f7d058ef2d65e058ce8b7b297774b25b3fa320a44af6","498ae72fdc894bcf7d00296f1b57fe008a75741380cdc2d3bf6150c6d39fa4a0","4ae0fd180a8918175b9296028092d2083c9e1f2a57810d0062a1c11526a55e73","4dd19a93241d206400f774502ad4e2f1d3a74b07fa194d0875481966e038a86d","4e7f79c9eff99052f12852fe4f0e225562b94c2dfe6c8def7491d2bc6e40de5c","52d5bd6d3d38ae497c47bdad6e16f5c87916b5f3833c2ef4382dd30834b1d0ea","5397b7e086a2ef6798485015fd9e7e47099d86b5b6b3770c2ab9de922c084e97","547c0815b6459dd28c67435190236095a6c448a389da5429e79620d7275349ac","5556f2cc39f65d72558e18862a71097c48dc86374081e9d03c20003c04b06ac5","560b8f506ef618471dc09537fdc7ea9cb2103dc53ea5e6a38c9d7548b0f12deb","575542aee8adad1b58e4fea969d1da38e9757ef40c8ba8b7d7eeee966a00966f","5878226427db4521339faacbb24dcd2b575d325a80f1b64f80e5feb722a269ac","58865d99dd03c037c4bf06ee8f5b111a3157d742528a4558a0093d2ab36b5373","58af200259c7f91ae4355ceb27ce2acbee5554da489b23201c66cbc51629aa08","58c9c6a391577c22d52a09c154d75b3e7e32c3e639e9230f1bf888f691b17f38","5a4a356582771ccf3f7a14ea3de4dd0305657f2ad6027cff75e476786454798a","5c1b093d26f1bacf3dc5de324e2de75692ef75ddd440147cba1bffa09d1af26f","5dcfa5a69dada740be6c870fa91108ffcb5ea079ed4f11bb2e1473d4f8213fe7","5df396fda14bb0715b25f257dc02824a10eb7483adf5e7f288891fc7ab7278fb","5f53d3500c93b0071754a9e8dbafac68feaf11d6396bb2012d1ebff2299027cc","5f6830985ffe9e537434983f2b6ac52feb80d2437ee8c9f772e86036fcfae1a2","5fb43b0e76aba415b218ba274511e45a2d4d017f4ac9a13499562026759792d7","615aa03bd56201cd2f15ce38b9f446bbfc5ae569997f068ec711d59a22600980","6165db7ded6d724fdb988671fa12c5eb1ca4158ed1b9fa9c756f180427411f46","62ec9352b653eaadb889c17beed6e136d5147eba132b1be5f0fa3eff06e36b6d","631ed45a7675f6dd5fcffb5f8c29ab00d07a1f88dee423c4af444337f6835c2c","63604129f5d0753f85a5144b7d5d5a6402bf2090a5d8fbf387a614b1b67d82db","641bf06f1b20eb5e3c3cba7fb815f2b340c745e4e1e86beba01c8a707a4d4e11","6562ddd1e78fdeb4599a5a0c9930b8889f504a7b61a81a7c82b1a5d322d12980","68371c3c36ca0285622a381c7c9fa5c6d93671df8ce7458400ae494b68728bf0","688ba766e1e6cb3d452e2188b93a9d0031346ac9e62520d780f762abd1c3f6dd","68c4bb7ef81fbdfe0d22756820ef897409e26d1c456fd6693bface6f47122174","69206f43e62852a5ef796ea9ad46d2a4291c2d95cbb45a25ec145f6da18bcc22","69eab4780351596e23a24b84ec52e0d931ea84b349f5edcce29ff1f1545fac97","6ba1311d34c151d591e75293767a26a826fa43f9cb3d019613a14ab792b96854","70aed628f94187eb98ffca87aa2fd7150e8018550b213a84ca6e7b156856fe21","71be0a52225052fca9ff0774e627c532274e6d11983ea34dc107349eb846ff4f","73229bb0909f96c2a61fd17127dcd2760a080e58c88e99d4e5492bcbe2822106","742f8c3515f8bfef3886bc50e6a59ee9dc1f25d89647db501077e39445a5dd72","75d272eb320fa73db8207948d3fde5521bd6d726bcf5a52673666f90dd06c0ec","771b1cfbfb662fa08202dad4e90c5cae9be6b6a4b2dce260b37af617978c654a","775c9431c2a36700316f0f2e9e8fab23fcbb6f6c169c58fc208e7f341c3f347a","77a6dafce3e0e0781f114a68c426c62e936210c57bd9f0e74eb828c6a9bb67f9","77edfb5da404fb8439f2c56dd836b3d13875b0d2abe817faec23f6e89d18b56e","77ee3ee1267217a91f2b41502f1e33bd64239912a09653ff14559dae554a0b22","78772946294dbe9e298ba2b5688b67b04b74b0fd892e75a035339bbf27209c43","78d50499546dcded183c32abac6edb3f1cce2e2a07bf05ecbd735bace6000585","78d74a6bbdaec37f124704e0466c7f00271c0ad3f36340d0e0df6b4b49d04009","7970102d9af4370de17f6bb69955b02d72673646cbf0b079a20ef178dbe18a4a","79f78650ee031cff59d5f37c32306a2ab3a518e8cd7d3727fd06010bc66d296e","79f9e31e399effcce03e08dd18a8d544fb7864dffd8c3cfac51f1576e4b9aaee","7ba04d45380a408afd8cbf511bfdaf4b84e520190e60de124203eaa088f02b5c","7c0a8284f97f9e65f5829a2a14e677407dc66c74645791173fab77aabfc8b497","7cdaf5b544c8f76e84d34124080d2d1b742e0885d26987132e2d0f55f273b851","7cfd3febcf25bb81e89c09196b8cac85765f74cc2c9e4ca9974d2be7c64649c6","7fe3466696e2ca2b0cc1611e4d8e211856b6bf4e2531105a9698c4ff1ddf4ccd","7ff8c2fae0a81cf56dea115774061c8c3ee5694e7d61c49b4c8d1257b0a7f83e","80ddd7c584bdf16fa33520ca025965f595c7f63905ec2460293512cc554dad6d","81081abe19da54437d6d003accd709a47f231f881f2ebc7ed1830db60ed82a5e","81f0a1b4707fd3c802a53fab9971ed66373cc390502c4f123220063604a7d848","82a1af4e29aa0b064e15a127780523b2a31311dc2d18f309829bce85ba497c01","82b7ac5aef30fd2cae5438a9fff8433fd5ab78d559788ec7ed674d0c9d272af1","8608d6a669b0f4b77b9ad2cc38a7828c00e1a36f47c50f7bc97e874ace3ab853","86a84dd94f894ce9cc98d4a4620ae8bf0ef19d561625463d00fbedb10501f40d","87f1f9f13104fa1a7221704306081f3fce9cf0ad4d01baff15a8752f47010204","8a9b43a0411ed240ba8b9822f6601df8f50ead5ec5c8dc81a1c2cabe5c6e613e","8f33639f6aa75e0371607da7566c8c8fa948c6ea33a2efd7800df6fc511b6286","8fd62e834f163fd4fe1b4b7055dea2376d02665f40d266eb3afef12e85fff505","8fe23ecb72cf411802c23d9c9690461b9e9ed8a2f9ab7c9c44596de14b66382f","912eb9f331f6db22f3e49cec3b051e281adcb3590cdfe784904ae5d9b9c47acb","9194a6e034bced7925159693ebb2f60f0683114ca498a2ea91c37f45c265b215","94a5254ea5f3deede6c5e991d803ba0f5fbe18be0c6e1e3f0b9cf7098afd5e8a","95d8edd2d1155e9536888bff54f0f7b940570c740b5762d30532961e7f49ddad","960bf64907f794678c02402f0e185ea0db1e4553b936607215dfb206ac93a8f6","96f6685bd68ee6c12b899ee090dfac84494962f11cb77a9d4457e679fe00da49","97e071b0b00c5c273397a535b3584ae3a9c770eb53bad0ec6afba74f6f250dc2","98fc74e82a94d8225785aede9962bcddbf034eed25c64923f32c58199ff71b15","99e2b3a9b07c40e1a3660ea5b31dd7884b40a964bb15720325a3e7dd4d918fc1","9b955357fdd8799cab6ff027d42ba1d8dd592aef67755650f1354b3ad1c7625e","9cb91fd86ca69184d2f016e15c816a0d17057466d27ab64cdd8e7eb11ce35406","9db89e7d6ac5d3a077a982261dfd971bcf5a3b1e00f9d103fa946786f62ea3ca","a04ef2875217d6a359a549747a0fa5a21cce9ebd765bebefa2ab15ae22a457d5","a4aeb521750885b012cf6aeeadc5206b7a5951c8593337edb8167fea917be66f","a4e4f33583980e9af2b352f7b39161945b0c667717fc205ed9b585b582c5627c","a59e7f36fcc301d0f6a355fb0ec40cfbc3aa2e4e84579a148e25153ecc59350e","a60aedcc109faf7abda369998c5f2e2a321ad33415fdc57f3482b8a0f8f2419c","a632c7f6f13e047a931ebfd6e58ccbd988f1bc5707fdd24c95fa00230eea941f","a63d35f3917668c617b6e7cd5c9c3f6f7ff3a7066639e29af430a3f31b0ae97d","a7433f1395c1ac08b20dbccd599e82263cbbfd79e3242fd305fc1363e612e0fe","a75baf5d91aa42ec96ca42d3ad8c5f0eb7c14d68239dcbdadd2912fb5abb2291","a7dc6436fe3187e4a8ba2ca7d0329e2b3a951adeebbcdc8a0b1f06d048fe279c","a8e71c3afdde3416c15cfb36791d713bf3f3a6860b10a304e2c4c7106ba8d17d","a9cbe30238ebd19c339a6c95f4205d3db1cc00d36f74161cfd6bf272b21761b8","ab69dea4368ad5377a05c34c54b20c9a3d951efad870390a166fe928f4f47311","ac6d7b398cbe90c5be8c3729ee23bb24d503198ac202a4c4fe535f15d8f29c94","ad0cee36aaafc21ccfdb1db39897d34dff37edc2026dec3de3f6cfd1f2110d34","ade2aae7651142e0cb4b02ba92b125a63cc6ed3a266e0034857f033781c224d7","b39eb9accd5990a576a4db13ddbab1a7592e7d2aa40ad48195c449936c338d58","b41393d1dcdf33794ae579fb275bf25e832259af8f72481d04db5d531f490d6b","b47db036ec010ed43e8b7d1d2086640586b4cbb9ef72d76b5ac9f08298b6df19","b4a12bc05bf001c1dd74bc7c7313d521e402e71d92998fd9aae3046e8a67d79a","b4bc951477d69abb79979ddf4a639df31c4968ab39d6fa4cdf815e44c7729b42","b4c287f0ed5ef52ac7d9bdce37adbcb284b0ac206f2ee11f419ef8dd4ed15c44","b63831795c82afe605ee45931cd8aac2a3b435ef842c2c2fc0c0bbcce158714d","b81a963255b5ab3dbac54f8bf4a808990e89f00078f6c70140363a77c7ae53a8","b8cf48d188c7f62def7a929d53d7af85d4c3db7f672d719ee8697aa75498c018","bac044fd84cfe99d1f8d6c692477a598642e34038a276e6849ded65107c2740c","bafb2b596934e5285fe4c938810375474e93e49adcdfdfb2a45af7eaf12ecef0","bce2a9594462ac0c3c695d27f9deb5fc5fece1e988c843335f2b0cb8d1819ecf","bcfced71dc276625f04bb0b2808213cd908a3308c9499affca8ab9e78c8c7ea3","bd08544c3af7b42b37899b7a947516afe645c68380645390aa6e376c06cc2fd9","bda6999a54dd59a75ae94d4ebc279c6655c9dea8332c361e8c3e654b08f5645e","be4cc8e52c654dc66913d213c392dcce7f42da0044c2e6a6206f1d3b068bbdc1","c27d34e460bb0561fb7f0b7451c0769721e5f041e5f9362fa6f3f0cbf3279d98","c5965b9eaaf2d27d6fcc21ef0a70e56f1d23a4e087619b31e67b8181b825aaf7","c85054a73a4a9bf78d59bd313abecdc8ca70268cf807de05d4fe869cec968ca8","ca5f8c3ca9f7bb840a5bc71107b1d472f92cb85164649096fa7040ae5a15e123","cab330257586498324f7b9c6c2d47ac672c1aadeb731aad6086daf9ffcee42a3","ccaa54080dbc9e21e891c34bb5057bd6a231d61376a6616aeb4236705865938e","ccc99f2b103f3d5c4156a836afb7188ecdba1df249dcd0539bb69db485b7738a","ce9a94f54f936a7ba6c2a81ce93e562c00c418cec3308b84ce8c3b001d1b6588","ceda66147ecbd1657e2d4c564d6a7abff5a4a5467fb89be779d398e1f7f3f223","d12a8c3064e4d864f56be2b636efe4be07d97c60d601e221286c15ad5a3b3742","d302e5680eac3aff722a388bad7692be8bbd8f21d943ca5ca29c081773a3fe16","d521ccf44f994998e7a9279034d5fbc84476203b2cd84c3056ba67ee72b5e59f","d70af925902d5e297cf7bcdfd68c85da8007ddf02297b951774c491c0bbcdd26","d773024ea14de8f054a41cecac222e0a874f525fe3777130f1c909c810196a5a","d7970b3daf8c89f8e83998bc93396ea8dc28e2e27ed063f6d09e011b2fd3ae67","d8cb9892eeb861f9ae455eeb7d6bcabfd08081dadad44cab18c66bc628e086a8","d98eeb96d88b4576d2aedbbb13506d4b420b8489147905490b34f0a5eadbcf13","da402bfa978312cab967beba616f314c0f66b348d1bae025cc7956303e317d19","db4453731a6bd8c652d61f5a6fe4dbbdddd67ff10b0669c10cc1052b1bdf2e1c","db7a35cbe9345c37817afc376566dc4e0495caaa44ea006e51a1427d5b8b3101","dda61b60ed36d2d8fc5eafc84e1e8077da6e361043af8913a60e8f144831ef42","de3eb00b02d623ffc55302268f8d32f908656656b2fd51fa3fa6cdb33ee77509","e02a3e6f79aff3328eabf77e6adc5db8092304ada0ccc23fa4dfc541f1d6091e","e14b17aba7d40fa27c37be8f9f8c925584bc9663fe0c431fadf2075ffd0c79e2","e245f2dba71c14b0210de150b97dae25c7d6d68c8fdb5054f3c81ac74be59a61","e3b20776719156127ca39d46ea94dfe203691859af41085d6dd5a3faa42fd3d0","e3e6d65183ea4b91fc0d8838f00c31cacd2060d9e6502694151a287c5b9d8f80","e486f57f0b3c9225bacfc76665c47f5338100acf291b8aeee235901e34d2f47a","e55d08ab4247998bd4d75fbb92f12270e77803cdc904c0c25684b008bea05152","e987f80c0fff2eca86aac9cb3b8bd939f6590c4896b90763f6c8f1504eba793a","ea2a17ac4eb5e39526ee0d67c958ac84af6d631ea5a1227ec227f3ac7617b861","eab0fa3a4ee0037fd9ef755608519379f626896843d401f44ad88534a15d0a8e","ed791d9d7f7040f0bdb841dd9c21eb1f4028016864164f81cfc8a3a4855b3f54","f283d838888ee32fab7fcd915060f46f661f5a4780e8343b8b6aa8d3e41236d6","f2ca1b8b614fcd3a88d362287a3b396ca7c7d7487f8bc146e6158a2e9a105b97","f6e06b2c9dc6e32c335ad825b38e34618a66477ede7209eb6d3aa3bb6a18a76b","f8014cb3d4a925c07017ae1b10d3fe9e6e540851daeeb437de841aecdea6aebe","fbac04ec7d1735f20289d74031334015ff2b0df9bfd7bd4789bada0a91d87f77"];
+</script>
+<script>
+// All reading text, English beside Tamil. Edit wording here.
+const MON = [['January','ஜனவரி'],['February','பிப்ரவரி'],['March','மார்ச்'],['April','ஏப்ரல்'],['May','மே'],['June','ஜூன்'],['July','ஜூலை'],['August','ஆகஸ்ட்'],['September','செப்டம்பர்'],['October','அக்டோபர்'],['November','நவம்பர்'],['December','டிசம்பர்']];
+
+// name, Sanskrit, Tamil, lord index in PL, strength en, strength ta
+const SIGN = [
+['Aries','Mesha','மேஷம்',2,'Traditionally associated with courage. Test it by beginning the task you keep describing but have not started.','துணிவுடன் தொடர்புபடுத்துவது மரபு. பேசிக்கொண்டே இருக்கும், ஆனால் தொடங்காத ஒரு பணியைத் தொடங்கிப் பாருங்கள்.'],
+['Taurus','Rishaba','ரிஷபம்',5,'Traditionally associated with steadiness. Test it by keeping one small routine at the same hour for two weeks.','நிலைத்தன்மையுடன் தொடர்புபடுத்துவது மரபு. ஒரு சிறிய பழக்கத்தை இரண்டு வாரம் ஒரே நேரத்தில் கடைப்பிடியுங்கள்.'],
+['Gemini','Mithuna','மிதுனம்',3,'Traditionally associated with curiosity. Test it by asking three questions before you offer one answer.','ஆர்வத்துடன் தொடர்புபடுத்துவது மரபு. ஒரு பதில் சொல்லும் முன் மூன்று கேள்விகள் கேளுங்கள்.'],
+['Cancer','Kataka','கடகம்',1,'Traditionally associated with care. Test it by including yourself among the people you look after this week.','அக்கறையுடன் தொடர்புபடுத்துவது மரபு. இந்த வாரம் நீங்கள் கவனிப்பவர்களில் உங்களையும் சேர்த்துக்கொள்ளுங்கள்.'],
+['Leo','Simha','சிம்மம்',0,'Traditionally associated with generosity. Test it by giving someone else the credit in front of others.','பெருந்தன்மையுடன் தொடர்புபடுத்துவது மரபு. பிறர் முன்னிலையில் ஒருவரின் பங்களிப்பைப் பாராட்டுங்கள்.'],
+['Virgo','Kanya','கன்னி',3,'Traditionally associated with careful work. Test it by deciding in advance when a task will be good enough.','கவனமான உழைப்புடன் தொடர்புபடுத்துவது மரபு. ஒரு பணி எப்போது போதுமானது என்பதை முன்பே முடிவு செய்யுங்கள்.'],
+['Libra','Thula','துலாம்',5,'Traditionally associated with fairness. Test it by saying your own preference first, then asking for theirs.','நடுநிலையுடன் தொடர்புபடுத்துவது மரபு. முதலில் உங்கள் விருப்பத்தைச் சொல்லுங்கள், பிறகு அவர்களுடையதைக் கேளுங்கள்.'],
+['Scorpio','Vrischika','விருச்சிகம்',2,'Traditionally associated with depth. Test it by staying with one hard question for a whole week.','ஆழ்ந்த சிந்தனையுடன் தொடர்புபடுத்துவது மரபு. ஒரு கடினமான கேள்வியுடன் ஒரு வாரம் முழுதும் இருங்கள்.'],
+['Sagittarius','Dhanu','தனுசு',4,'Traditionally associated with optimism. Test it by writing one hope beside the first step it needs.','நம்பிக்கையுடன் தொடர்புபடுத்துவது மரபு. ஒரு நம்பிக்கையையும் அதற்கான முதல் படியையும் அருகருகே எழுதுங்கள்.'],
+['Capricorn','Makara','மகரம்',6,'Traditionally associated with patience. Test it by returning to one unfinished piece of work for twenty minutes each week.','பொறுமையுடன் தொடர்புபடுத்துவது மரபு. ஒவ்வொரு வாரமும் இருபது நிமிடம் ஒதுக்கி முடிக்காத ஒரு பணியைத் தொடருங்கள்.'],
+['Aquarius','Kumbha','கும்பம்',6,'Traditionally associated with independent thinking. Test it by explaining an unusual idea to someone who disagrees.','சுயசிந்தனையுடன் தொடர்புபடுத்துவது மரபு. மாற்றுக் கருத்து உள்ளவரிடம் ஒரு புதிய எண்ணத்தை விளக்குங்கள்.'],
+['Pisces','Meena','மீனம்',4,'Traditionally associated with imagination. Test it by making one idea real enough to show a friend.','கற்பனையுடன் தொடர்புபடுத்துவது மரபு. ஓர் எண்ணத்தை நண்பரிடம் காட்டும் அளவுக்கு உருவாக்குங்கள்.']];
+
+// name, Tamil, chart letters, dasha years, theme en, ta, look-back en, ta, 2027 prompt en, ta
+const PL = [
+['Sun','சூரியன்','சூ',6,'responsibility','பொறுப்பு','When did you first feel that others relied on you?','மற்றவர்கள் உங்களை நம்பியிருப்பதை முதலில் எப்போது உணர்ந்தீர்கள்?','Take full charge of one thing, and hand back one that was never yours.','ஒரு பொறுப்பை முழுமையாக ஏற்றுக்கொள்ளுங்கள். உங்களுடையது அல்லாத ஒன்றைத் திருப்பிக் கொடுங்கள்.'],
+['Moon','சந்திரன்','சந்',10,'belonging','நெருக்கமான பந்தம்','When did you last feel completely at home?','கடைசியாக எப்போது முழுமையான நிம்மதியை உணர்ந்தீர்கள்?','Notice which people leave you calmer, and make more time for them.','யாருடன் இருக்கும்போது மனம் அமைதியாகிறது என்று கவனியுங்கள். அவர்களுக்கு அதிக நேரம் ஒதுக்குங்கள்.'],
+['Mars','செவ்வாய்','செ',7,'effort','முயற்சி','What did you once fight for that you would still defend today?','அன்று எதற்காகப் போராடினீர்கள்? இன்றும் அதற்காக நிற்பீர்களா?','Put your energy into one project, and wait a day before any angry reply.','உங்கள் ஆற்றலை ஒரே திட்டத்தில் செலுத்துங்கள். கோபமான பதிலை அனுப்பும் முன் ஒரு நாள் காத்திருங்கள்.'],
+['Mercury','புதன்','பு',17,'learning','கற்றல்','Which early lesson do you still use almost every day?','சிறுவயதில் கற்ற எந்தப் பாடம் இன்றும் பயன்படுகிறது?','Write down what you know in plain words that a beginner could follow.','உங்களுக்குத் தெரிந்ததைப் புதியவரும் புரிந்துகொள்ளும் எளிய சொற்களில் எழுதுங்கள்.'],
+['Jupiter','குரு','கு',16,'guidance','வழிகாட்டுதல்','Who taught you something without ever calling it a lesson?','பாடம் என்று சொல்லாமலே உங்களுக்குக் கற்றுக்கொடுத்தவர் யார்?','Move from trying many methods to teaching one that you have tested.','பல முறைகளைச் சோதிப்பதிலிருந்து, பயனளித்த ஒரு முறையைக் கற்றுக்கொடுப்பதற்கு மாறுங்கள்.'],
+['Venus','சுக்கிரன்','சு',20,'creativity','படைப்பாற்றல்','What did you enjoy making before anyone judged it?','யாரும் மதிப்பிடும் முன் எதை உருவாக்குவதில் மகிழ்ந்தீர்கள்?','Make one ordinary part of the week more beautiful, at little cost.','வாரத்தின் சாதாரண ஒரு பொழுதைக் குறைந்த செலவில் அழகாக்குங்கள்.'],
+['Saturn','சனி','ச',19,'patience','பொறுமை','What took longer than you hoped, yet lasted?','எதிர்பார்த்ததைவிடத் தாமதமானாலும் நிலைத்தது எது?','Choose steady progress. Record what you finished each Saturday.','நிதானமான முன்னேற்றத்தைத் தேர்ந்தெடுங்கள். ஒவ்வொரு சனிக்கிழமையும் முடித்ததை எழுதுங்கள்.'],
+['Rahu','ராகு','ரா',18,'exploration','புதிய தேடல்','Which unfamiliar path taught you the most?','பழக்கமில்லாத எந்தப் பாதை உங்களுக்கு அதிகம் கற்றுக்கொடுத்தது?','Try new things in small tests, and set an end date for each one.','புதியவற்றைச் சிறு அளவில் சோதியுங்கள். ஒவ்வொன்றுக்கும் முடிவுத் தேதி வையுங்கள்.'],
+['Ketu','கேது','கே',7,'letting go','பற்றை விடுதல்','What did you give up that made room for something better?','எதை விட்டதால் நல்ல ஒன்றுக்கு இடம் கிடைத்தது?','Stop one habit, subscription or promise that no longer has a purpose.','பயனில்லாத ஒரு பழக்கத்தையோ சந்தாவையோ வாக்குறுதியையோ நிறுத்துங்கள்.']];
+const DASHA_ORDER = [8,5,0,1,2,7,4,6,3];
+// weekday and small act for the running dasha
+const PRACTICE = [
+['On Sundays, sit quietly in the morning light, then thank someone who carries a responsibility for you.','ஞாயிறு காலை வெளிச்சத்தில் அமைதியாக அமருங்கள். உங்களுக்காகப் பொறுப்பேற்பவருக்கு நன்றி சொல்லுங்கள்.'],
+['On Mondays, sit quietly for ten minutes, then call someone in your family simply to listen.','திங்கட்கிழமை பத்து நிமிடம் அமைதியாக அமருங்கள். பிறகு குடும்பத்தில் ஒருவரை அழைத்து அவர் பேசுவதைக் கேளுங்கள்.'],
+['On Tuesdays, walk for twenty minutes, then finish one job you have been avoiding.','செவ்வாய்க்கிழமை இருபது நிமிடம் நடங்கள். பிறகு தள்ளிப்போட்ட ஒரு வேலையை முடியுங்கள்.'],
+['On Wednesdays, read two pages, then explain them to someone in your own words.','புதன்கிழமை இரண்டு பக்கம் படியுங்கள். பிறகு உங்கள் சொற்களில் ஒருவருக்கு விளக்குங்கள்.'],
+['On Thursdays, teach someone a skill without expecting anything in return.','வியாழக்கிழமை பலன் எதிர்பார்க்காமல் ஒருவருக்கு ஒரு திறனைக் கற்றுக்கொடுங்கள்.'],
+['On Fridays, tidy one corner of your home and share a simple meal.','வெள்ளிக்கிழமை வீட்டின் ஒரு மூலையை ஒழுங்குபடுத்தி எளிய உணவைப் பகிர்ந்துண்ணுங்கள்.'],
+['On Saturdays, help an older person with one practical task.','சனிக்கிழமை முதியவர் ஒருவருக்கு ஒரு வேலையில் உதவுங்கள்.'],
+['On Saturdays, put your phone away for an hour and notice what you reach for.','சனிக்கிழமை ஒரு மணி நேரம் கைப்பேசியை ஒதுக்கிவையுங்கள். மனம் எதைத் தேடுகிறது என்று கவனியுங்கள்.'],
+['On Tuesdays, give away one useful thing that you no longer need.','செவ்வாய்க்கிழமை உங்களுக்குத் தேவையில்லாத பயனுள்ள ஒரு பொருளைக் கொடுத்துவிடுங்கள்.']];
+
+const ORD = ['first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth'];
+// theme en, ta, birth question en, ta, 2027 question en, ta
+const HOUSE = [
+['self and health','சுயமும் உடல்நலமும்','What do people misunderstand about you at first?','உங்களை முதலில் சந்திப்பவர்கள் எதைத் தவறாகப் புரிந்துகொள்கிறார்கள்?','What would you do differently if you were well rested?','நல்ல ஓய்வு கிடைத்தால் எதை வேறு விதமாகச் செய்வீர்கள்?'],
+['speech and savings','பேச்சும் சேமிப்பும்','Which words do you repeat when you feel safe?','பாதுகாப்பாக உணரும்போது எந்தச் சொற்களை அடிக்கடி சொல்கிறீர்கள்?','What is worth keeping, and what is only habit?','எதைச் சேமிப்பது பயனுள்ளது? எது வெறும் பழக்கம்?'],
+['courage and communication','துணிவும் தொடர்பும்','What do you want to say before the year is over?','இந்த ஆண்டு முடிவதற்குள் எதைச் சொல்ல விரும்புகிறீர்கள்?','Which message have you been putting off?','எந்தச் செய்தியை அனுப்பாமல் தள்ளிப்போடுகிறீர்கள்?'],
+['home and comfort','வீடும் நிம்மதியும்','What makes a place feel like home to you?','ஓர் இடம் வீடு போல உணர எது காரணம்?','Which evening each week will you protect for home?','வாரத்தில் எந்த மாலையை வீட்டிற்காக ஒதுக்குவீர்கள்?'],
+['creativity and children','படைப்பும் குழந்தைகளும்','What do you do only because you enjoy it?','மகிழ்ச்சிக்காக மட்டுமே எதைச் செய்கிறீர்கள்?','What could you make with someone younger than you?','உங்களைவிட இளையவருடன் சேர்ந்து எதை உருவாக்கலாம்?'],
+['daily work and service','அன்றாடப் பணியும் சேவையும்','Which small duty do you do well without being asked?','யாரும் கேட்காமலே எந்தச் சிறு கடமையை நன்றாகச் செய்கிறீர்கள்?','Which daily task needs a simpler system?','எந்த அன்றாடப் பணிக்கு எளிமையான முறை தேவை?'],
+['partnership','கூட்டாண்மை','Who changes your mind in a good way?','உங்கள் எண்ணத்தை நல்ல விதமாக மாற்றுபவர் யார்?','What have you assumed instead of asking?','கேட்காமலே எதை ஊகித்துக்கொண்டீர்கள்?'],
+['shared matters and change','பொதுப் பொறுப்பும் மாற்றமும்','What did a difficult change teach you about trust?','கடினமான ஒரு மாற்றம் நம்பிக்கை பற்றி என்ன கற்றுக்கொடுத்தது?','Who is responsible for each shared commitment?','ஒவ்வொரு பொதுப் பொறுப்பையும் ஏற்பவர் யார்?'],
+['learning and teachers','கல்வியும் ஆசிரியர்களும்','Whose advice do you still hear in your mind?','யாருடைய அறிவுரை இன்றும் மனதில் ஒலிக்கிறது?','Which one lesson is ready to be passed on?','பிறருக்குச் சொல்லித்தர எந்தப் பாடம் தயாராக உள்ளது?'],
+['work and reputation','தொழிலும் நற்பெயரும்','What do you want your work to be known for?','உங்கள் பணி எதற்காக அறியப்பட வேண்டும்?','Which promise at work would you like to be known for keeping?','பணியில் எந்த வாக்குறுதியைக் காப்பவராக அறியப்பட விரும்புகிறீர்கள்?'],
+['friends and shared aims','நண்பர்களும் பொதுவான இலக்குகளும்','Who gives you honest feedback when everyone else is being polite?','மற்றவர்கள் தயங்கும்போது உங்களிடம் உண்மையைச் சொல்பவர் யார்?','Which goal would be easier with one more person?','இன்னொருவர் சேர்ந்தால் எந்த இலக்கு எளிதாகும்?'],
+['rest and letting go','ஓய்வும் விடுவித்தலும்','Where do you go when you need quiet?','அமைதி தேவைப்படும்போது எங்கே செல்கிறீர்கள்?','What can you finish, forgive or put down?','எதை முடிக்கலாம், மன்னிக்கலாம் அல்லது இறக்கிவைக்கலாம்?']];
+
+const NAK = [['Ashwini','அஸ்வினி','a quick start','விரைவான தொடக்கம்'],['Bharani','பரணி','carrying responsibility','பொறுப்பைச் சுமத்தல்'],['Krittika','கார்த்திகை','clarity','தெளிவு'],['Rohini','ரோகிணி','growth','வளர்ச்சி'],['Mrigashira','மிருகசீரிடம்','searching','தேடல்'],['Ardra','திருவாதிரை','renewal after storms','புயலுக்குப் பின் புதுமை'],['Punarvasu','புனர்பூசம்','returning home','வீடு திரும்புதல்'],['Pushya','பூசம்','nourishment','ஊட்டம்'],['Ashlesha','ஆயில்யம்','insight','உள்ளுணர்வு'],['Magha','மகம்','ancestry','முன்னோர் மரபு'],['Purva Phalguni','பூரம்','enjoyment','மகிழ்ச்சி'],['Uttara Phalguni','உத்திரம்','dependable friendship','நம்பகமான நட்பு'],['Hasta','அஸ்தம்','skilled hands','கைத்திறன்'],['Chitra','சித்திரை','craft and design','கலையும் வடிவமைப்பும்'],['Swati','சுவாதி','independence','சுதந்திரம்'],['Vishakha','விசாகம்','a clear goal','தெளிவான இலக்கு'],['Anuradha','அனுஷம்','devotion and friendship','பக்தியும் நட்பும்'],['Jyeshtha','கேட்டை','stewardship','பொறுப்புடன் காத்தல்'],['Mula','மூலம்','getting to the root','மூலத்தைத் தேடுதல்'],['Purva Ashadha','பூராடம்','confidence','தன்னம்பிக்கை'],['Uttara Ashadha','உத்திராடம்','lasting effort','நிலையான முயற்சி'],['Shravana','திருவோணம்','listening','கவனித்துக் கேட்டல்'],['Dhanishta','அவிட்டம்','rhythm','தாளம்'],['Shatabhisha','சதயம்','healing and solitude','குணமும் தனிமையும்'],['Purva Bhadrapada','பூரட்டாதி','conviction','உறுதியான கொள்கை'],['Uttara Bhadrapada','உத்திரட்டாதி','calm depth','அமைதியான ஆழம்'],['Revati','ரேவதி','safe journeys','பாதுகாப்பான பயணம்']];
+
+// by element: fire, earth, air, water
+const HEAVY = [
+['Anger can arrive before the reason does. Move your body first, then say what you need in one sentence.','காரணம் புரியும் முன்பே கோபம் வரலாம். முதலில் சிறிது நடங்கள். பிறகு தேவையை ஒரே வாக்கியத்தில் சொல்லுங்கள்.'],
+['When worry repeats itself, put it on paper. Mark what you can act on today and leave the rest for tomorrow.','கவலை மீண்டும் மீண்டும் வந்தால் தாளில் எழுதுங்கள். இன்று செய்யக்கூடியதைக் குறியுங்கள். மற்றதை நாளைக்கு விடுங்கள்.'],
+['Too many thoughts can feel like a decision. Tell one person the problem aloud, and ask them only to listen.','பல எண்ணங்கள் முடிவு போலத் தோன்றலாம். ஒருவரிடம் பிரச்சினையைச் சொல்லுங்கள். கேட்டால் மட்டும் போதும் என்று சொல்லுங்கள்.'],
+['You may carry other people’s moods. Ask yourself, “Is this feeling mine?” Then ask someone you trust for help.','பிறரின் மனநிலையையும் நீங்கள் சுமக்கலாம். “இது என் உணர்வா?” என்று கேளுங்கள். பிறகு நம்பிக்கைக்குரியவரிடம் உதவி கேளுங்கள்.']];
+const WORKEL = [
+['The traditional theme is initiative. Offer to lead one small piece of work, with a clear end date.','மரபுவழிக் கருத்து: முன்முயற்சி. தெளிவான முடிவுத் தேதியுடன் ஒரு சிறு பணிக்குத் தலைமை ஏற்க முன்வாருங்கள்.'],
+['The traditional theme is reliability. Finish one thing properly before you accept the next request.','மரபுவழிக் கருத்து: நம்பகத்தன்மை. அடுத்த வேலையை ஏற்கும் முன் ஒன்றைச் சரியாக முடியுங்கள்.'],
+['The traditional theme is communication. Turn a repeated explanation into a page that others can use.','மரபுவழிக் கருத்து: தொடர்பு. அடிக்கடி சொல்லும் விளக்கத்தைப் பிறர் பயன்படுத்தும் ஒரு பக்கமாக எழுதுங்கள்.'],
+['The traditional theme is care. Ask one person you serve what would make their day easier.','மரபுவழிக் கருத்து: அக்கறை. நீங்கள் உதவும் ஒருவரிடம் அவருடைய நாளை எது எளிதாக்கும் என்று கேளுங்கள்.']];
+const PARTEL = [
+['Warm and direct speech suits this sign. Say what you appreciate before you say what should change.','அன்பான நேரடிப் பேச்சு இந்த ராசிக்குப் பொருந்தும். மாற்ற வேண்டியதைச் சொல்லும் முன் பாராட்டுக்குரியதைச் சொல்லுங்கள்.'],
+['Practical help suits this sign. Ask, “What is one thing I can take off your list?”','நடைமுறை உதவி இந்த ராசிக்குப் பொருந்தும். “உங்கள் வேலைகளில் எதை நான் செய்யட்டும்?” என்று கேளுங்கள்.'],
+['Conversation suits this sign. Take a walk together with no plan and no phones.','உரையாடல் இந்த ராசிக்குப் பொருந்தும். திட்டமும் கைப்பேசியும் இல்லாமல் சேர்ந்து நடங்கள்.'],
+['Gentleness suits this sign. Ask, “Would you like me to listen, or help find a solution?”','மென்மை இந்த ராசிக்குப் பொருந்தும். “நான் கேட்க வேண்டுமா அல்லது தீர்வு காண உதவ வேண்டுமா?” என்று கேளுங்கள்.']];
+
+// keyword en, ta, life-path line en/ta, 2027 year line en/ta, learning line en/ta
+const NUM = [null,
+['beginning','தொடக்கம்','Which idea deserves your personal attention?','எந்த எண்ணத்திற்கு உங்கள் நேரடிக் கவனம் தேவை?','Begin one thing you can finish. Do not wait until every condition is perfect.','முடிக்கக்கூடிய ஒன்றைத் தொடங்குங்கள். எல்லாம் சரியாகும் வரை காத்திருக்க வேண்டாம்.','You may learn best by trying first. Attempt it alone, then compare your method with an expert’s.','முதலில் முயன்று பார்ப்பது உங்களுக்கு உதவலாம். தனியாகச் செய்து பின் வல்லுநரின் முறையுடன் ஒப்பிடுங்கள்.'],
+['partnership','கூட்டணி','Whose voice is missing from your decision?','உங்கள் முடிவில் யாருடைய குரல் இல்லை?','Before you finish something important, ask one person to explain it back to you.','முக்கியமான ஒன்றை முடிக்கும் முன் ஒருவர் அதை உங்களுக்கே விளக்கட்டும்.','You may learn best in company. Find one study partner and meet at a fixed time.','சேர்ந்து கற்பது உங்களுக்கு உதவலாம். ஒரு கற்றல் துணையைத் தேடி நிலையான நேரத்தில் சந்தியுங்கள்.'],
+['expression','வெளிப்பாடு','What do you know that you have never said clearly?','உங்களுக்குத் தெரிந்தும் தெளிவாகச் சொல்லாதது எது?','Share your work while it is still a draft. Early questions are useful.','பணி வரைவாக இருக்கும்போதே பகிருங்கள். ஆரம்பக் கேள்விகள் பயனுள்ளவை.','You may learn best by telling. Record a one-minute summary after each lesson.','சொல்லிப் பார்ப்பது உங்களுக்கு உதவலாம். ஒவ்வொரு பாடத்திற்கும் ஒரு நிமிடச் சுருக்கத்தைப் பதிவு செய்யுங்கள்.'],
+['order','ஒழுங்கு','Which part of your life needs a stronger foundation?','வாழ்க்கையின் எந்தப் பகுதிக்கு வலுவான அடித்தளம் தேவை?','Give every open task a name, a next action and a date.','ஒவ்வொரு பணிக்கும் பொறுப்பாளர், அடுத்த செயல், தேதி ஆகியவற்றை எழுதுங்கள்.','You may learn best step by step. Write the steps down and tick them off.','படிப்படியாகக் கற்பது உங்களுக்கு உதவலாம். படிகளை எழுதி முடித்ததைக் குறியுங்கள்.'],
+['change','மாற்றம்','What would you try if it were easy to undo?','திரும்ப மாற்ற முடியும் என்றால் எதை முயல்வீர்கள்?','Test changes in small sizes. Keep one steady habit while the others move.','மாற்றங்களைச் சிறு அளவில் சோதியுங்கள். ஒரு நிலையான பழக்கத்தைத் தொடருங்கள்.','You may learn best through variety. Meet the same idea in a book, a video and a conversation.','பல வழிகளில் கற்பது உங்களுக்கு உதவலாம். ஒரே கருத்தை நூல், காணொளி, உரையாடல் மூலம் அறியுங்கள்.'],
+['care','அக்கறை','Who depends on you, and who looks after you?','உங்களை நம்பியிருப்பவர் யார்? உங்களைக் கவனிப்பவர் யார்?','Put family dates in your calendar before you accept new weekend work.','வார இறுதிப் பணிகளை ஏற்கும் முன் குடும்ப நாட்களை நாட்காட்டியில் குறியுங்கள்.','You may learn best when it helps someone. Choose the person before you choose the course.','ஒருவருக்கு உதவும்போது கற்பது எளிதாகலாம். பாடத்தைத் தேர்ந்தெடுக்கும் முன் யாருக்கு உதவும் என்று பாருங்கள்.'],
+['reflection','சிந்தனை','What do you believe, and how did you come to believe it?','நீங்கள் நம்புவது எது? அந்த நம்பிக்கை எப்படி வந்தது?','Keep one quiet hour a week. Use it to check facts before you act on them.','வாரம் ஒரு மணி நேரம் அமைதிக்கு ஒதுக்குங்கள். செயல்படும் முன் தகவல்களைச் சரிபாருங்கள்.','You may learn best in quiet. Study first, then write down one question that remains.','அமைதியில் கற்பது உங்களுக்கு உதவலாம். படித்த பின் மீதமுள்ள ஒரு கேள்வியை எழுதுங்கள்.'],
+['resources','வளங்கள்','What are you responsible for managing well?','எதை நன்றாக நிர்வகிப்பது உங்கள் பொறுப்பு?','Compare the time you spend on each project with its actual results.','ஒவ்வொரு திட்டத்திற்கும் செலவிட்ட நேரத்தையும் கிடைத்த விளைவையும் ஒப்பிடுங்கள்.','You may learn best with a real goal. Decide what you will build with the skill.','உண்மையான இலக்குடன் கற்பது உங்களுக்கு உதவலாம். அத்திறனால் எதை உருவாக்குவீர்கள் என்று முடிவு செய்யுங்கள்.'],
+['completion','நிறைவு','What is ready to be finished with kindness?','அன்புடன் நிறைவு செய்யத் தயாராக இருப்பது எது?','Close old promises before opening new ones. Finish them, or explain what changed.','புதியவற்றைத் தொடங்கும் முன் பழைய வாக்குறுதிகளை முடியுங்கள் அல்லது மாறியதை விளக்குங்கள்.','You may learn best by giving it away. Teach the lesson soon after you learn it.','பிறருக்குக் கற்பிப்பது உங்களுக்கு உதவலாம். கற்றதை விரைவில் ஒருவருக்குச் சொல்லுங்கள்.']];
+
+// two month prompts per number, so a repeated number does not repeat its text
+const MTEXT = [null,
+[['Start one small thing you have postponed. Give it twenty minutes before you ask for anyone’s opinion.','தள்ளிப்போட்ட ஒரு சிறு செயலைத் தொடங்குங்கள். பிறரின் கருத்தைக் கேட்கும் முன் இருபது நிமிடம் ஒதுக்குங்கள்.'],['Introduce yourself to someone new. Tell them what you are working on in one sentence.','புதியவர் ஒருவரிடம் உங்களை அறிமுகப்படுத்துங்கள். இப்போது செய்யும் பணியை ஒரே வாக்கியத்தில் சொல்லுங்கள்.']],
+[['Choose a project where you usually make every decision. Invite a partner to challenge one assumption.','வழக்கமாக எல்லா முடிவுகளையும் நீங்களே எடுக்கும் ஒரு திட்டத்தைத் தேர்ந்தெடுங்கள். உங்கள் ஊகம் ஒன்றைக் கேள்வி கேட்க ஒரு நண்பரை அழையுங்கள்.'],['Repair one small misunderstanding. Begin with what you may have heard wrongly.','ஒரு சிறு தவறான புரிதலைச் சரிசெய்யுங்கள். நீங்கள் தவறாகக் கேட்டிருக்கக்கூடியதிலிருந்து தொடங்குங்கள்.']],
+[['Record a one-minute answer to a question people often ask you. Ask a friend which sentence to remove.','மக்கள் அடிக்கடி கேட்கும் ஒரு கேள்விக்கு ஒரு நிமிடப் பதிலைப் பதிவு செய்யுங்கள். எந்த வாக்கியத்தை நீக்கலாம் என்று நண்பரிடம் கேளுங்கள்.'],['Tell a short family story to someone younger. Leave out details others want kept private.','இளையவர் ஒருவருக்கு ஒரு குடும்பக் கதையைச் சொல்லுங்கள். பிறர் தனிப்பட்டதாக வைக்க விரும்புவதைத் தவிருங்கள்.']],
+[['Try one shared checklist for a week. Notice which reminders you no longer need to carry in your head.','ஒரு வாரம் ஒரே பட்டியலைப் பகிர்ந்து பயன்படுத்துங்கள். இப்போது எதை நினைவில் வைத்திருக்க வேண்டியதில்லை?'],['Turn one lesson into a one-page guide. Watch someone use it, and rewrite the step where they pause.','ஒரு பாடத்தை ஒரு பக்கக் கையேடாக மாற்றுங்கள். ஒருவர் பயன்படுத்துவதைப் பார்த்து, அவர் தயங்கும் படியைத் திருத்துங்கள்.']],
+[['Change one part of your weekday routine for five days. Keep it only if the day feels better.','வார நாள் வழக்கத்தில் ஒன்றை ஐந்து நாட்களுக்கு மாற்றுங்கள். நாள் நன்றாக இருந்தால் மட்டும் தொடருங்கள்.'],['Choose one habit to keep, one to stop and one to try next. Ask someone close what they noticed.','தொடரவும் நிறுத்தவும் முயலவும் தலா ஒரு பழக்கத்தைத் தேர்ந்தெடுங்கள். நெருங்கியவர் எதைக் கவனித்தார் என்று கேளுங்கள்.']],
+[['Let someone at home choose what you do together. Put the date in your calendar today.','சேர்ந்து எதைச் செய்வது என்பதை வீட்டில் ஒருவர் தேர்ந்தெடுக்கட்டும். தேதியை இன்றே குறியுங்கள்.'],['Offer help that has a clear limit. “I can come on Saturday for an hour” is a caring answer.','தெளிவான எல்லையுடன் உதவுங்கள். “சனிக்கிழமை ஒரு மணி நேரம் வர முடியும்” என்பதும் அன்பான பதில்தான்.']],
+[['Write down a fact, a belief and a personal experience about one topic. Could a reader tell which is which?','ஒரு தலைப்பில் ஒரு தகவல், ஒரு நம்பிக்கை, ஒரு சொந்த அனுபவம் ஆகியவற்றை எழுதுங்கள். வாசகர் அவற்றை வேறுபடுத்த முடியுமா?'],['Spend one evening without a screen. Write what came to mind when it was quiet.','ஒரு மாலையைத் திரையின்றிக் கழியுங்கள். அமைதியில் மனதில் தோன்றியதை எழுதுங்கள்.']],
+[['List what came in, what went out and what is already promised. Use real figures, not estimates.','வரவு, செலவு, ஏற்கெனவே ஒப்புக்கொண்ட தொகைகள் ஆகியவற்றைப் பட்டியலிடுங்கள். உண்மையான தொகைகளைப் பயன்படுத்துங்கள்.'],['Look at how you spend your hours. Agree with someone on what to continue and what to pause.','உங்கள் நேரம் எப்படிச் செலவாகிறது என்று பாருங்கள். எதைத் தொடரலாம், எதை நிறுத்தி வைக்கலாம் எனச் சேர்ந்து முடிவெடுங்கள்.']],
+[['Choose an old promise you can still honour. Finish it, or explain honestly what has changed.','நிறைவேற்றக்கூடிய பழைய வாக்குறுதி ஒன்றைத் தேர்ந்தெடுங்கள். அதை முடியுங்கள் அல்லது மாறியதை நேர்மையாகச் சொல்லுங்கள்.'],['Clear one drawer, folder or list completely. Thank someone who helped you this year.','ஓர் அலமாரியையோ கோப்பையோ பட்டியலையோ முழுமையாக ஒழுங்குபடுத்துங்கள். இந்த ஆண்டு உதவிய ஒருவருக்கு நன்றி சொல்லுங்கள்.']]];
+
+const KL='Asia/Kuala_Lumpur', KC='Asia/Kuching', IN='Asia/Kolkata';
+// name, Tamil, latitude, longitude, time zone
+const PLACES = [
+['Alor Setar, Kedah, Malaysia','அலோர் ஸ்டார், கெடா, மலேசியா',6.12,100.37,KL],['Ampang, Selangor, Malaysia','அம்பாங், சிலாங்கூர், மலேசியா',3.15,101.76,KL],['Batu Pahat, Johor, Malaysia','பத்து பகாட், ஜொகூர், மலேசியா',1.85,102.93,KL],['Butterworth, Penang, Malaysia','பட்டர்வொர்த், பினாங்கு, மலேசியா',5.40,100.36,KL],['Cameron Highlands, Pahang, Malaysia','கேமரன் மலை, பகாங், மலேசியா',4.47,101.38,KL],['George Town, Penang, Malaysia','ஜார்ஜ் டவுன், பினாங்கு, மலேசியா',5.41,100.33,KL],['Ipoh, Perak, Malaysia','ஈப்போ, பேராக், மலேசியா',4.60,101.08,KL],['Johor Bahru, Johor, Malaysia','ஜொகூர் பாரு, ஜொகூர், மலேசியா',1.49,103.74,KL],['Kajang, Selangor, Malaysia','காஜாங், சிலாங்கூர், மலேசியா',2.99,101.79,KL],['Kampar, Perak, Malaysia','கம்பார், பேராக், மலேசியா',4.30,101.15,KL],['Kangar, Perlis, Malaysia','கங்கார், பெர்லிஸ், மலேசியா',6.44,100.20,KL],['Klang, Selangor, Malaysia','கிள்ளான், சிலாங்கூர், மலேசியா',3.04,101.45,KL],['Kluang, Johor, Malaysia','குளுவாங், ஜொகூர், மலேசியா',2.03,103.32,KL],['Kota Bharu, Kelantan, Malaysia','கோத்தா பாரு, கிளந்தான், மலேசியா',6.13,102.24,KL],['Kota Kinabalu, Sabah, Malaysia','கோத்தா கினபாலு, சபா, மலேசியா',5.98,116.07,KC],['Kuala Lumpur, Malaysia','கோலாலம்பூர், மலேசியா',3.14,101.69,KL],['Kuala Selangor, Selangor, Malaysia','கோலா சிலாங்கூர், சிலாங்கூர், மலேசியா',3.34,101.25,KL],['Kuala Terengganu, Terengganu, Malaysia','கோலா திரெங்கானு, திரெங்கானு, மலேசியா',5.33,103.14,KL],['Kuantan, Pahang, Malaysia','குவாந்தான், பகாங், மலேசியா',3.81,103.33,KL],['Kuching, Sarawak, Malaysia','கூச்சிங், சரவாக், மலேசியா',1.55,110.35,KC],['Kulim, Kedah, Malaysia','கூலிம், கெடா, மலேசியா',5.37,100.56,KL],['Melaka, Malaysia','மலாக்கா, மலேசியா',2.19,102.25,KL],['Miri, Sarawak, Malaysia','மிரி, சரவாக், மலேசியா',4.40,113.99,KC],['Muar, Johor, Malaysia','மூவார், ஜொகூர், மலேசியா',2.04,102.57,KL],['Petaling Jaya, Selangor, Malaysia','பெட்டாலிங் ஜெயா, சிலாங்கூர், மலேசியா',3.11,101.61,KL],['Port Dickson, Negeri Sembilan, Malaysia','போர்ட் டிக்சன், நெகிரி செம்பிலான், மலேசியா',2.52,101.80,KL],['Puchong, Selangor, Malaysia','பூச்சோங், சிலாங்கூர், மலேசியா',3.03,101.62,KL],['Seremban, Negeri Sembilan, Malaysia','சிரம்பான், நெகிரி செம்பிலான், மலேசியா',2.73,101.94,KL],['Shah Alam, Selangor, Malaysia','ஷா ஆலம், சிலாங்கூர், மலேசியா',3.07,101.52,KL],['Sitiawan, Perak, Malaysia','சித்தியவான், பேராக், மலேசியா',4.22,100.70,KL],['Sungai Petani, Kedah, Malaysia','சுங்கை பட்டாணி, கெடா, மலேசியா',5.65,100.49,KL],['Taiping, Perak, Malaysia','தைப்பிங், பேராக், மலேசியா',4.85,100.74,KL],['Tapah, Perak, Malaysia','தாப்பா, பேராக், மலேசியா',4.20,101.26,KL],['Teluk Intan, Perak, Malaysia','தெலுக் இந்தான், பேராக், மலேசியா',4.02,101.02,KL],['Singapore','சிங்கப்பூர்',1.29,103.85,'Asia/Singapore'],['Chennai, India','சென்னை, இந்தியா',13.08,80.27,IN],['Coimbatore, India','கோயம்புத்தூர், இந்தியா',11.02,76.96,IN],['Madurai, India','மதுரை, இந்தியா',9.93,78.12,IN],['Tiruchirappalli, India','திருச்சிராப்பள்ளி, இந்தியா',10.79,78.70,IN],['Colombo, Sri Lanka','கொழும்பு, இலங்கை',6.93,79.86,'Asia/Colombo'],['Jaffna, Sri Lanka','யாழ்ப்பாணம், இலங்கை',9.66,80.02,'Asia/Colombo'],['London, United Kingdom','லண்டன், ஐக்கிய இராச்சியம்',51.51,-0.13,'Europe/London']];
+
+const SOURCES = [
+['Drik Panchang / Guru 2027','https://www.drikpanchang.com/planet/transit/guru-transit-date-time.html?year=2027'],
+['Drik Panchang / Sani 2027','https://www.drikpanchang.com/planet/transit/shani-transit-date-time.html?year=2027'],
+['Name values / Modi','https://namietamodi.com/numerology-alphabet-chart/'],
+['Personal months / MyNumerologyCharts','https://www.mynumerologycharts.com/personal-month-calculator.html'],
+['Planet positions / Astronomy Engine','https://github.com/cosinekitty/astronomy'],
+['Time zones / IANA','https://www.iana.org/time-zones']];
+</script>
+<script>
+// Calculations and the 22 pages of one edition.
+const mod = (x, n) => ((x % n) + n) % n, D = 864e5, RAD = Math.PI / 180;
+const ayan = t => 23.85306 + (t - Date.UTC(2000, 0, 1, 12)) / D / 365.25 * 0.0139689; // Lahiri, linear
+function tropical(body, t) {
+  const d = new Date(t);
+  if (body === 'Moon') return Astronomy.EclipticGeoMoon(d).lon;
+  if (body === 'Sun') return Astronomy.SunPosition(d).elon;
+  if (body === 'Rahu') { const T = (t - Date.UTC(2000, 0, 1, 12)) / D / 36525; return 125.04452 - 1934.136261 * T; }
+  return Astronomy.Ecliptic(Astronomy.GeoVector(body, d, true)).elon;
+}
+const sid = (body, t) => mod(body === 'Ketu' ? tropical('Rahu', t) + 180 - ayan(t) : tropical(body, t) - ayan(t), 360);
+function ascendant(t, lat, lon) {
+  const s = (Astronomy.SiderealTime(new Date(t)) * 15 + lon) * RAD, e = 23.44 * RAD;
+  return mod(Math.atan2(Math.cos(s), -(Math.sin(s) * Math.cos(e) + Math.tan(lat * RAD) * Math.sin(e))) / RAD - ayan(t), 360);
+}
+function zoneOffset(zone, utc) { // minutes ahead of UTC at that moment
+  const p = {};
+  for (const x of new Intl.DateTimeFormat('en-US', {timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric'}).formatToParts(utc)) p[x.type] = +x.value;
+  return Math.round((Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - utc) / 6e4);
+}
+const digits = n => String(n).split('').reduce((a, b) => a + +b, 0);
+const reduce = n => { while (n > 9) n = digits(n); return n; };
+const steps = n => { const o = []; while (n > 9) { o.push(String(n).split('').join(' + ') + ' = ' + digits(n)); n = digits(n); } return o.join(', '); };
+const letters = s => s.normalize('NFD').toUpperCase().replace(/[^A-Z]/g, '');
+const cap = s => s[0].toUpperCase() + s.slice(1);
+
+function calc(v) {
+  const [Y, M, Dy] = v.date.split('-').map(Number), [h, mi] = (v.unknown ? '12:00' : v.time).split(':').map(Number);
+  const local = Date.UTC(Y, M - 1, Dy, h, mi), pl = v.place === 'other' ? [v.pname, v.pname, +v.lat, +v.lon, null] : PLACES.find(p => p[0] === v.place);
+  let off = v.place === 'other' ? Math.round(+v.utc * 60) : zoneOffset(pl[4], local);
+  if (pl[4]) off = zoneOffset(pl[4], local - off * 6e4);
+  const t = local - off * 6e4, c = {Y, M, Dy, h, mi, pl, off, t, unknown: !!v.unknown, name: v.name.trim(), ta: v.ta.trim() || v.name.trim()};
+  c.lon = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu'].map(b => sid(b, t));
+  c.moon = Math.floor(c.lon[1] / 30); c.nak = Math.floor(c.lon[1] / (40 / 3)); c.pada = Math.floor(mod(c.lon[1], 40 / 3) / (10 / 3)) + 1;
+  if (c.unknown) {
+    const a = local - h * 36e5 - mi * 6e4 - off * 6e4, s = sid('Moon', a), e = sid('Moon', a + D - 6e4);
+    c.moonShift = Math.floor(s / 30) !== Math.floor(e / 30); c.nakShift = Math.floor(s / (40 / 3)) !== Math.floor(e / (40 / 3));
+    c.base = c.moon;
+  } else {
+    const L = x => ascendant(t + x * 6e4, pl[2], pl[3]);
+    c.asc = L(0); c.base = Math.floor(c.asc / 30);
+    c.edge = [-10, 10].some(x => Math.floor(L(x) / 30) !== c.base);
+  }
+  c.house = s => mod(s - c.base, 12);
+  // Vimshottari, 365.25-day years
+  const yr = 365.25 * D, start = DASHA_ORDER.indexOf(DASHA_ORDER[c.nak % 9]); c.dasha = [];
+  let from = t - mod(c.lon[1], 40 / 3) / (40 / 3) * PL[DASHA_ORDER[start]][3] * yr;
+  for (let i = start; from < Date.UTC(2028, 0, 1); i++) {
+    const p = DASHA_ORDER[i % 9], to = from + PL[p][3] * yr, sub = []; let sf = from;
+    for (let j = 0; j < 9; j++) { const q = DASHA_ORDER[(i + j) % 9], st = sf + PL[p][3] * PL[q][3] / 120 * yr; sub.push({p: q, from: sf, to: st}); sf = st; }
+    c.dasha.push({p, from: Math.max(from, t), to, sub}); from = to;
+  }
+  // numbers
+  c.day = reduce(Dy); const ds = `${Dy}${M}${Y}`.split(''); c.lpSum = ds.reduce((a, b) => a + +b, 0); c.lpText = ds.join(' + '); c.lp = reduce(c.lpSum);
+  c.vals = letters(c.name).split('').map(x => (x.charCodeAt(0) - 65) % 9 + 1); c.nameSum = c.vals.reduce((a, b) => a + b, 0); c.nm = reduce(c.nameSum);
+  c.mo = reduce(M); c.py26 = reduce(c.mo + c.day + 1); c.pySum = c.mo + c.day + 2; c.py = reduce(c.pySum); c.pm = MON.map((_, i) => reduce(c.py + i + 1));
+  return c;
+}
+
+const START27 = Date.UTC(2026, 11, 31, 16), END27 = Date.UTC(2027, 11, 31, 16), MYT = 8 * 36e5;
+function buildEdition(v, made) {
+  const c = calc(v), dt = (d, m, y, k) => `${d} ${MON[m - 1][k]} ${y}`;
+  const day = (t, k) => { const d = new Date(t + MYT); return dt(d.getUTCDate(), d.getUTCMonth() + 1, d.getUTCFullYear(), k); };
+  const mon = (t, k) => { const d = new Date(t + MYT); return `${MON[d.getUTCMonth()][k]} ${d.getUTCFullYear()}`; };
+  const yearOf = t => new Date(t + MYT).getUTCFullYear();
+  const h12 = `${c.h % 12 || 12}:${String(c.mi).padStart(2, '0')}`, tmEn = c.unknown ? 'Time not known' : `${h12} ${c.h < 12 ? 'AM' : 'PM'}`;
+  const part = c.h < 4 ? 'இரவு' : c.h < 12 ? 'காலை' : c.h < 16 ? 'பிற்பகல்' : c.h < 19 ? 'மாலை' : 'இரவு', tmTa = c.unknown ? 'நேரம் தெரியவில்லை' : `${part} ${h12}`;
+  const bEn = dt(c.Dy, c.M, c.Y, 0), bTa = dt(c.Dy, c.M, c.Y, 1);
+  const B = SIGN[c.base], Mo = SIGN[c.moon], N = NAK[c.nak], el = s => s % 4;
+  const baseEn = c.unknown ? 'Moon sign' : 'lagna', refTa = c.unknown ? 'சந்திர ராசியிலிருந்து' : 'லக்னத்திலிருந்து';
+  const o = c.off, oa = Math.abs(o), os = `UTC${o < 0 ? '-' : '+'}${Math.floor(oa / 60)}:${String(oa % 60).padStart(2, '0')}`, ut = new Date(c.t).toISOString().slice(11, 16);
+  const co = (x, a, b) => `${Math.abs(x).toFixed(2)}° ${x < 0 ? b : a}`;
+  const lp = NUM[c.lp], py = NUM[c.py], P = [];
+  const page = (en, ta, s, x) => P.push({en, ta, s, ...x});
+
+  page('Birth details', 'பிறப்பு விவரங்கள்', [
+    [`${bEn}, ${tmEn}`, `${bTa}, ${tmTa}`, `${c.pl[0]}. ` + (c.unknown ? 'No birth time was given, so this guide leaves out the rising sign and counts houses from the Moon.' : c.edge ? 'The rising sign changes within ten minutes of this time. Check the time on the birth certificate.' : 'The rising sign stays the same for at least ten minutes on either side of this time.'),
+      `${c.pl[1]}. ` + (c.unknown ? 'பிறந்த நேரம் தரப்படவில்லை. எனவே லக்னம் சேர்க்கப்படவில்லை. பாவங்கள் சந்திர ராசியிலிருந்து எண்ணப்படுகின்றன.' : c.edge ? 'இந்த நேரத்திற்குப் பத்து நிமிடங்களுக்குள் லக்னம் மாறுகிறது. பிறப்புச் சான்றிதழில் நேரத்தைச் சரிபாருங்கள்.' : 'இந்த நேரத்திற்கு முன்னும் பின்னும் பத்து நிமிடங்கள் வரை லக்னம் மாறவில்லை.')],
+    ['Local time at birth', 'பிறந்தபோது உள்ளூர் நேரம்', `The local clock was ${os}. ` + (c.unknown ? 'Planet positions are for 12 noon. ' : `So ${tmEn} was ${ut} UTC. `) + `The approximate town coordinates are ${co(c.pl[2], 'N', 'S')}, ${co(c.pl[3], 'E', 'W')}.`,
+      `உள்ளூர் நேரம்: ${os}. ` + (c.unknown ? 'கிரக நிலைகள் நண்பகல் 12 மணிக்குக் கணக்கிடப்பட்டன. ' : `உலகப் பொது நேரம்: ${ut}. `) + `ஊரின் தோராயமான இடம்: ${co(c.pl[2], 'வடக்கு', 'தெற்கு')}, ${co(c.pl[3], 'கிழக்கு', 'மேற்கு')}.`],
+    ['What does not depend on time', 'நேரத்தைச் சாராதவை', 'The number calculations use only the birth date and the English spelling of the name. A change in birth time does not affect them.', 'எண் கணக்குகள் பிறந்த தேதியையும் ஆங்கிலப் பெயரையும் மட்டுமே பயன்படுத்துகின்றன. பிறந்த நேரம் மாறினாலும் அவை மாறாது.']]);
+
+  page('Your year at a glance', 'உங்கள் 2027 ஓர் பார்வை', [
+    [`You begin with ${c.lp}: ${lp[0]}`, `எண் ${c.lp}: ${lp[1]}`, `Your full birth date reduces to ${c.lp}. Read it as a question: ${lp[2][0].toLowerCase() + lp[2].slice(1)}`, `முழுப் பிறந்த தேதியின் இறுதி எண் ${c.lp}. இதை ஒரு கேள்வியாகப் பாருங்கள்: ${lp[3]}`],
+    [`2027 brings ${c.py}: ${py[0]}`, `2027 எண் ${c.py}: ${py[1]}`, `Your Personal Year is ${c.py}. ${py[4]}`, `உங்கள் தனிப்பட்ட ஆண்டு எண் ${c.py}. ${py[5]}`],
+    ['What counts as change?', 'மாற்றத்தை எப்படி அறிவது?', 'Pick one result you can see or count, and write it down in January. The numbers are reminders, not causes. Your choices do the work.', 'பார்க்கவோ எண்ணவோ முடிந்த ஒரு விளைவை ஜனவரியில் எழுதுங்கள். எண்கள் நினைவூட்டல்கள் மட்டுமே. மாற்றம் உங்கள் தேர்வுகளால் வருகிறது.']]);
+
+  const deg = x => `${Math.floor(x % 30)}°${String(Math.floor(x % 1 * 60)).padStart(2, '0')}′`;
+  const hs = p => c.house(Math.floor(c.lon[p] / 30)), hj = hs(4), hsn = hs(6);
+  page('Your Vedic chart', 'உங்கள் ஜாதகம்', [
+    c.unknown ? [`Rasi: ${Mo[1]}`, `ராசி: ${Mo[2]}`, `The Moon was in ${Mo[0]}` + (c.moonShift ? ' at noon, but it changed sign on this date. The birth time is needed to be sure.' : ' throughout this date, so the Moon sign holds even without a birth time.'), c.moonShift ? 'நண்பகலில் சந்திரன் இந்த ராசியில் இருந்தது. ஆனால் அன்றே ராசி மாறியது. உறுதியாக அறியப் பிறந்த நேரம் தேவை.' : 'அன்று முழுதும் சந்திரன் இதே ராசியில் இருந்தது. எனவே நேரம் தெரியாவிட்டாலும் ராசி மாறாது.']
+      : [`Lagna: ${B[1]}`, `லக்னம்: ${B[2]}`, `The Lahiri estimate at ${tmEn} is about ${deg(c.asc)} ${B[0]}. ` + (c.edge ? 'This is close to a change of sign, so treat house readings as tentative.' : 'House readings in this guide are counted from this sign.'), `லாஹிரி கணக்கில் லக்னம்: ${B[2]}, சுமார் ${deg(c.asc)}. ` + (c.edge ? 'ராசி மாறும் நேரத்திற்கு அருகில் உள்ளதால் பாவ விளக்கங்களை உறுதியாகக் கொள்ள வேண்டாம்.' : 'இக்கையேட்டில் பாவங்கள் இந்த லக்னத்திலிருந்து எண்ணப்படுகின்றன.')],
+    [`Moon: ${Mo[0]}, ${N[0]}`, `${Mo[2]}, ${N[1]}`, `The birth star is ${N[0]}, ${ORD[c.pada - 1]} quarter${c.unknown ? (c.nakShift ? ' at noon; it changed during this date' : ' at noon') : ''}. A traditional theme is ${N[2]}. Where do you already see it in your life?`, `பிறந்த நட்சத்திரம்: ${N[1]}, பாதம் ${c.pada}${c.unknown ? ' (நண்பகல் கணக்கு)' : ''}. மரபுவழிக் கருத்து: ${N[3]}. இது உங்கள் வாழ்வில் எங்கே தெரிகிறது?`],
+    ['Guru and Sani at birth', 'பிறப்பில் குருவும் சனியும்', `Counted from the ${baseEn}, Jupiter is in the ${ORD[hj]} house of ${HOUSE[hj][0]}. Saturn is in the ${ORD[hsn]} house of ${HOUSE[hsn][0]}. One is read as growth, the other as patience.`, `${refTa} குரு: பாவம் ${hj + 1} (${HOUSE[hj][1]}). சனி: பாவம் ${hsn + 1} (${HOUSE[hsn][1]}). குரு வளர்ச்சியையும் சனி பொறுமையையும் குறிப்பதாகக் கூறுவர்.`]]);
+
+  const boxes = SIGN.map((s, i) => ({s: s[2], p: (c.asc != null && c.base === i ? ['ல'] : []).concat(PL.filter((p, j) => Math.floor(c.lon[j] / 30) === i).map(p => p[2]))}));
+  page('Your rasi chart', 'ராசிக் கட்டம்', [['How to read the chart', 'கட்டத்தை வாசிக்கும் முறை', (c.unknown ? 'No lagna is marked, because the birth time is not known. ' : 'ல marks the lagna. ') + 'சூ Sun, சந் Moon, செ Mars, பு Mercury, கு Jupiter, சு Venus, ச Saturn, ரா Rahu, கே Ketu.', (c.unknown ? '' : 'ல: லக்னம். ') + 'தென்னிந்திய முறைக் கட்டம். ராகு, கேது நிலைகள் சராசரிக் கணக்கில் தரப்பட்டுள்ளன.']], {boxes});
+
+  page('Your numbers', 'உங்கள் எண்கள்', [
+    ['Birth day and life path', 'பிறந்த நாளும் வாழ்க்கைப் பாதையும்', `Day: ${c.Dy}${c.Dy > 9 ? ' gives ' + steps(c.Dy) : ' stays ' + c.Dy}. Full date: ${c.lpText} = ${c.lpSum}${c.lpSum > 9 ? '. Then ' + steps(c.lpSum) : ''}. Your life path is ${c.lp}, read as ${lp[0]}.`, `நாள்: ${c.Dy > 9 ? steps(c.Dy) : c.Dy}. முழுத் தேதி: ${c.lpText} = ${c.lpSum}${c.lpSum > 9 ? '. பின் ' + steps(c.lpSum) : ''}. வாழ்க்கைப் பாதை எண் ${c.lp}: ${lp[1]}.`],
+    [`Your name = ${c.nameSum}`, 'பெயரின் கணக்கு', `A to I take 1 to 9, then repeat. ${letters(c.name)} gives ${c.vals.length > 1 ? c.vals.join(' + ') + ' = ' : ''}${c.nameSum}${c.nameSum > 9 ? '. Then ' + steps(c.nameSum) : ''}. The name number is ${c.nm}: ${NUM[c.nm][0]}.`, `ஆங்கில எழுத்துகளுக்கு 1 முதல் 9 வரை வரிசையாக எண் தரும் முறை. கூட்டுத்தொகை ${c.nameSum}. பெயர் எண் ${c.nm}: ${NUM[c.nm][1]}.`],
+    c.lp === c.nm ? ['Two numbers agree', 'ஒரே எண் இருமுறை', `Your date and name both reduce to ${c.lp}. Enjoy the coincidence, and ask what the opposite quality could add. No name change is needed.`, `தேதியும் பெயரும் எண் ${c.lp} தருகின்றன. இந்தத் தற்செயலை ரசியுங்கள். இதற்கு எதிரான குணம் எதைச் சேர்க்கும்? பெயரை மாற்றத் தேவையில்லை.`]
+      : [`${c.lp} and ${c.nm} together`, `எண் ${c.lp}, எண் ${c.nm} சேர்ந்து`, `Your date suggests ${lp[0]}; your name suggests ${NUM[c.nm][0]}. When did you last use both in one day? No name change is needed.`, `தேதி: ${lp[1]}. பெயர்: ${NUM[c.nm][1]}. இரண்டையும் ஒரே நாளில் கடைசியாக எப்போது பயன்படுத்தினீர்கள்? பெயரை மாற்றத் தேவையில்லை.`]]);
+
+  const hiM = c.pm.indexOf(1);
+  page(c.py26 === c.py ? 'Your year number' : `From ${c.py26} to ${c.py}`, c.py26 === c.py ? 'உங்கள் ஆண்டு எண்' : `எண் ${c.py26} முதல் ${c.py} வரை`, [
+    ['The calendar-year method', 'நாட்காட்டி ஆண்டு முறை', `For 2026, the year digits total 10, reducing to 1. Add your month (${c.mo}) and day (${c.day}): ${c.mo} + ${c.day} + 1 = ${c.mo + c.day + 1}, giving Personal Year ${c.py26}. For 2027, 2 + 0 + 2 + 7 = 11, reduced to 2.`, `2026 இன் இறுதி எண் 1. மாத எண் ${c.mo}, நாள் எண் ${c.day}. ${c.mo} + ${c.day} + 1 = ${c.mo + c.day + 1}. 2026க்கான தனிப்பட்ட ஆண்டு எண் ${c.py26}. 2027க்கு 2 + 0 + 2 + 7 = 11, இறுதி எண் 2.`],
+    ['Your 2027 calculation', 'உங்கள் 2027 கணக்கு', `${c.mo} + ${c.day} + 2 = ${c.pySum}${c.pySum > 9 ? '. Then ' + steps(c.pySum) : ''}. Your Personal Year is ${c.py}. This guide uses single digits from 1 January, not a birthday rollover.`, `${c.mo} + ${c.day} + 2 = ${c.pySum}${c.pySum > 9 ? '. பின் ' + steps(c.pySum) : ''}. உங்கள் தனிப்பட்ட ஆண்டு எண் ${c.py}. இங்கு ஜனவரி 1 முதல் ஒற்றை இலக்க முறையைப் பயன்படுத்துகிறோம்.`],
+    ['Your monthly rhythm', 'ஒவ்வொரு மாதத்தின் எண்ணும்', `Add the month number to ${c.py} and reduce again. ${MON[hiM][0]} gives 1, a good reminder to begin something small. ${MON[c.pm.indexOf(9)][0]} gives 9, a reminder to finish.`, `மாத எண்ணுடன் ${c.py} கூட்டி ஒற்றை இலக்கமாக்குங்கள். ${MON[hiM][1]}: எண் 1, சிறியதாகத் தொடங்க நினைவூட்டல். ${MON[c.pm.indexOf(9)][1]}: எண் 9, நிறைவு செய்ய நினைவூட்டல்.`]]);
+
+  const mh = c.house(c.moon);
+  page('Your inner life', 'உங்கள் மனம்', [
+    c.unknown ? [`Birth star: ${N[0]}`, `நட்சத்திரம்: ${N[1]}`, 'The Moon is traditionally read as the mind. When you feel settled, what are you usually doing, and who is with you?', 'சந்திரனை மனதுடன் தொடர்புபடுத்துவது மரபு. மனம் நிம்மதியாக இருக்கும்போது என்ன செய்கிறீர்கள்? உடன் இருப்பவர் யார்?']
+      : [`Moon in the ${ORD[mh]} house`, `சந்திரன்: பாவம் ${mh + 1}`, `This house is associated with ${HOUSE[mh][0]}. ${HOUSE[mh][2]}`, `இந்தப் பாவத்தின் கருத்து: ${HOUSE[mh][1]}. ${HOUSE[mh][3]}`],
+    [`Personal strength: ${B[1]}`, `உங்கள் பலம்: ${B[2]}`, B[4], B[5]],
+    ['When life feels heavy', 'மனம் சுமையாகும்போது', ...HEAVY[el(c.moon)]]]);
+
+  const t10 = mod(c.base + 9, 12), t7 = mod(c.base + 6, 12);
+  page('Work and learning', 'தொழிலும் கற்றலும்', [
+    [`Tenth house: ${SIGN[t10][0]}`, `பத்தாம் பாவம்: ${SIGN[t10][2]}`, 'The tenth house is linked with work. ' + WORKEL[el(t10)][0], 'பத்தாம் பாவத்தைத் தொழிலுடன் தொடர்புபடுத்துவர். ' + WORKEL[el(t10)][1]],
+    [`Learning with ${c.lp}`, `எண் ${c.lp} உடன் கற்றல்`, lp[6], lp[7]],
+    ['A check before expanding', 'விரிவாக்கத்திற்கு முன்', 'Before you add a new course, project or role, write what you will stop doing to make time for it.', 'புதிய பாடத்தையோ திட்டத்தையோ பொறுப்பையோ சேர்க்கும் முன், அதற்காக எதை நிறுத்துவீர்கள் என்று எழுதுங்கள்.']]);
+
+  page('Money and time', 'பணமும் நேரமும்', [
+    [`${MON[c.M - 1][0]} and the number ${c.M}`, `${MON[c.M - 1][1]}: எண் ${c.M}`, `Use your birth month, ${c.M}, as a reminder. On day ${c.M} of each month, compare what came in, what went out and what is already promised.`, `உங்கள் பிறந்த மாத எண் ${c.M} ஒரு நினைவூட்டலாக இருக்கட்டும். ஒவ்வொரு மாதமும் ${c.M} ஆம் தேதி வரவு, செலவு, ஒப்புக்கொண்ட தொகைகளை ஒப்பிடுங்கள்.`],
+    ['Known bills first', 'தெரிந்த செலவுகள் முதலில்', 'List the bills you already know are coming in 2027 beside their dates. Mark estimates separately. Do not assume future income will cover them.', '2027 இல் வரும் என்று தெரிந்த செலவுகளைத் தேதியுடன் எழுதுங்கள். மதிப்பீடுகளைத் தனியே குறியுங்கள். வருங்கால வரவை உறுதியாகக் கருத வேண்டாம்.'],
+    ['A useful limit', 'பயனுள்ள எல்லை', 'A number cannot predict returns or make a date safe for a money decision. Ask what an opportunity would cost in cash and in evenings.', 'லாபத்தையோ பணத்திற்குப் பாதுகாப்பான நாளையோ ஓர் எண் கணிக்காது. ஒரு வாய்ப்புக்கு எவ்வளவு பணமும் எத்தனை மாலை நேரங்களும் தேவை எனப் பாருங்கள்.']]);
+
+  page('Family and love', 'குடும்பமும் அன்பும்', [
+    ['Listen before solving', 'தீர்வு சொல்வதற்கு முன் கேளுங்கள்', 'Give each person at home a little time alone with you. Ask, “What was the best part of your week?” Let the answer decide your next question.', 'வீட்டில் ஒவ்வொருவருடனும் தனித்தனியாக நேரம் செலவிடுங்கள். “இந்த வாரம் மிகவும் பிடித்தது எது?” என்று கேளுங்கள். பதிலிலிருந்து அடுத்த கேள்வி வரட்டும்.'],
+    [`Seventh house: ${SIGN[t7][0]}`, `ஏழாம் பாவம்: ${SIGN[t7][2]}`, 'The seventh house is linked with close partnership of any kind. ' + PARTEL[el(t7)][0], 'ஏழாம் பாவத்தை நெருங்கிய உறவுகளுடன் தொடர்புபடுத்துவர். ' + PARTEL[el(t7)][1]],
+    ['Care with boundaries', 'அன்புக்கும் எல்லை உண்டு', 'When a relative needs help, offer what you can genuinely give. A small promise kept is worth more than a large one broken.', 'உறவினருக்கு உதவி தேவைப்பட்டால் உங்களால் செய்ய முடிந்ததைச் சொல்லுங்கள். காப்பாற்றிய சிறு வாக்குறுதி, மீறிய பெரிய வாக்குறுதியைவிட மதிப்பானது.']]);
+
+  // look back: earlier dashas in up to two groups, then the one running as 2027 opens
+  const past = c.dasha.filter(d => d.from < START27), cur = past.pop(), cut = Math.ceil(past.length / 2);
+  const groups = [past.slice(0, cut), past.slice(cut)].filter(g => g.length);
+  const back = groups.map(g => { const a = yearOf(g[0].from), b = yearOf(g[g.length - 1].to), L = PL[g[g.length - 1].p], nm = k => g.map(d => PL[d.p][k]);
+    return [a === b ? `${a}` : `${a} to ${b}`, a === b ? `${a}` : `${a} முதல் ${b} வரை`, `${g.length > 1 ? 'The period sequence is' : 'The period is'} ${nm(0).join(', then ')}. Traditional ${g.length > 1 ? 'themes' : 'theme'}: ${nm(4).join(', ')}. ${L[6]}`, `தசை வரிசை: ${nm(1).join(', ')}. மரபுவழிக் கருத்துகள்: ${nm(5).join(', ')}. ${L[7]}`]; });
+  const C = PL[cur.p];
+  back.push([`${yearOf(cur.from)} to December 2026`, `${yearOf(cur.from)} முதல் டிசம்பர் 2026 வரை`, `The ${C[0]} period offers a prompt about ${C[4]}. ${C[6]} These are traditional themes, not verified events.${2027 - c.Y < 13 ? ' A parent can answer these for a young child.' : ''}`, `${C[1]} தசை. மரபுவழிக் கருத்து: ${C[5]}. ${C[7]} இவை மரபுவழிச் சிந்தனைகள் மட்டுமே, உறுதி செய்த நிகழ்வுகள் அல்ல.${2027 - c.Y < 13 ? ' சிறு குழந்தைக்காகப் பெற்றோர் பதில் சொல்லலாம்.' : ''}`]);
+  page('Looking back', 'கடந்த காலம்', back);
+
+  const subs = c.dasha.flatMap(d => d.sub.map(s => ({...s, m: d.p}))).filter(s => s.to > START27 && s.from < END27), last = subs[subs.length - 1], S = PL[last.p];
+  const next = c.dasha.find(d => d.from >= START27 && d.from < END27);
+  const seqEn = subs.map((s, i) => i ? `${PL[s.p][0]} from about ${mon(s.from, 0)}` : PL[s.p][0]).join(', then '), seqTa = subs.map((s, i) => i ? `${PL[s.p][1]} (சுமார் ${mon(s.from, 1)} முதல்)` : PL[s.p][1]).join(', பின் ');
+  page('Dasha and daily practice', 'தசையும் அன்றாடப் பயிற்சியும்', [
+    [`${C[0]} period, ${yearOf(cur.from)} to ${yearOf(cur.to)}`, `${C[1]} தசை, ${yearOf(cur.from)} - ${yearOf(cur.to)}`, 'A dasha is a traditional period assigned to a planet. ' + (next ? `The ${PL[next.p][0]} period follows from about ${mon(next.from, 0)}. ` : '') + (c.unknown ? 'Without a birth time, these dates can be off by a year or more.' : 'The dates are estimates and depend on the exact birth time.'), 'தசை என்பது ஒரு கிரகத்துக்கு உரியதாகக் கருதப்படும் காலம். ' + (next ? `அடுத்தது ${PL[next.p][1]} தசை, சுமார் ${mon(next.from, 1)} முதல். ` : '') + (c.unknown ? 'பிறந்த நேரம் இல்லாததால் இத்தேதிகள் ஓர் ஆண்டுக்கும் மேல் மாறலாம்.' : 'இத்தேதிகள் தோராயமானவை. சரியான பிறந்த நேரத்தைப் பொறுத்தவை.')],
+    ['Subperiods in 2027', '2027 புக்திகள்', `${seqEn}. ${S[8]}`, `${seqTa}. ${S[9]}`],
+    ['Optional practice', 'விருப்பத்திற்குரிய பயிற்சி', PRACTICE[cur.p][0] + ' Add a prayer or mantra from your own tradition if you wish.', PRACTICE[cur.p][1] + ' விரும்பினால் உங்கள் மரபின் வழிபாட்டையும் சேர்க்கலாம்.']]);
+
+  const H = s => c.house(s), hh = s => HOUSE[H(s)];
+  page('Guru and Sani in 2027', '2027 குரு, சனி பெயர்ச்சிகள்', [
+    ['25 January and 26 June', '25 ஜனவரி, 26 ஜூன்', `Jupiter returns to Cancer on 25 January, then enters Leo on 26 June. From your ${baseEn} these are houses ${H(3) + 1} and ${H(4) + 1}. ${hh(3)[4]} ${hh(4)[4]}`, `ஜனவரி 25: குரு கடகத்திற்குத் திரும்புகிறார். ஜூன் 26: சிம்மத்திற்குச் செல்கிறார். ${refTa} பாவங்கள் ${H(3) + 1}, ${H(4) + 1}. ${hh(3)[5]} ${hh(4)[5]}`],
+    ['3 June and 20 October', '3 ஜூன், 20 அக்டோபர்', `Saturn enters Aries on 3 June and returns to Pisces on 20 October. These are houses ${H(0) + 1} and ${H(11) + 1}. ${hh(0)[4]} ${hh(11)[4]}`, `ஜூன் 3: சனி மேஷத்திற்குச் செல்கிறார். அக்டோபர் 20: மீனத்திற்குத் திரும்புகிறார். பாவங்கள் ${H(0) + 1}, ${H(11) + 1}. ${hh(0)[5]} ${hh(11)[5]}`],
+    ['26 November', '26 நவம்பர்', `Jupiter enters Virgo, house ${H(5) + 1}. ${hh(5)[4]} Dates are in Malaysia time. Other almanacs may differ.`, `குரு கன்னிக்குச் செல்கிறார், பாவம் ${H(5) + 1}. ${hh(5)[5]} தேதிகள் மலேசிய நேரப்படி. மற்ற பஞ்சாங்கங்களில் வேறுபாடு இருக்கலாம்.`]]);
+
+  const seen = {}, age = 2027 - c.Y;
+  const months = c.pm.map((n, i) => { const k = seen[n] = (seen[n] ?? -1) + 1, x = MTEXT[n][k], b = i + 1 === c.M, leap = c.M === 2 && c.Dy === 29;
+    return [`${MON[i][0]} / ${n} / ${cap(NUM[n][0])}`, `${MON[i][1]} / ${n} / ${NUM[n][1]}`, (b ? (leap ? `You turn ${age} at the end of this month. ` : `On ${c.Dy} ${MON[i][0]} you turn ${age}. `) : '') + x[0], (b ? (leap ? `இம்மாத இறுதியில் உங்களுக்கு ${age} வயது நிறைகிறது. ` : `${MON[i][1]} ${c.Dy} அன்று உங்களுக்கு ${age} வயது நிறைகிறது. `) : '') + x[1]]; });
+  [['January to March', 'ஜனவரி முதல் மார்ச் வரை'], ['April to June', 'ஏப்ரல் முதல் ஜூன் வரை'], ['July to September', 'ஜூலை முதல் செப்டம்பர் வரை'], ['October to December', 'அக்டோபர் முதல் டிசம்பர் வரை']].forEach((q, i) => page(...q, months.slice(i * 3, i * 3 + 3)));
+
+  page('A 30-day experiment', '30 நாள் முயற்சி', [
+    ['Days 1 to 10', 'நாள் 1 முதல் 10 வரை', `Choose one habit that fits the theme of ${lp[0]}. Keep it small enough to do on a tired day. Mark each day you do it.`, `“${lp[1]}” என்ற கருத்துக்குப் பொருந்தும் ஒரு பழக்கத்தைத் தேர்ந்தெடுங்கள். களைப்பான நாளிலும் செய்யும் அளவுக்குச் சிறியதாக இருக்கட்டும். செய்த நாட்களைக் குறியுங்கள்.`],
+    ['Days 11 to 20', 'நாள் 11 முதல் 20 வரை', 'Tell one person what you are trying. Ask what they have noticed. Change one thing that makes the habit hard to keep.', 'உங்கள் முயற்சியை ஒருவரிடம் சொல்லுங்கள். அவர் எதைக் கவனித்தார் என்று கேளுங்கள். பழக்கத்தைக் கடினமாக்கும் ஒன்றை மாற்றுங்கள்.'],
+    ['Days 21 to 30', 'நாள் 21 முதல் 30 வரை', `Count the marked days. Did the habit help? Keep it, change it or stop it. Then choose one step for your 2027 theme, ${py[0]}.`, `குறித்த நாட்களை எண்ணுங்கள். பழக்கம் உதவியதா? தொடரலாம், மாற்றலாம் அல்லது நிறுத்தலாம். பிறகு 2027 கருத்துக்கு (${py[1]}) ஒரு படியைத் தேர்ந்தெடுங்கள்.`]]);
+
+  page('Read aloud', 'வாசிப்பதற்கான உரை', [
+    ['My intention', 'என் நோக்கம்', `I am ${c.name}. In 2027, I will move at a pace I can keep. The number ${c.lp} reminds me of ${lp[0]}.` + (c.lp === c.py ? '' : ` The number ${c.py} reminds me of ${py[0]}.`), `என் பெயர் ${c.ta}. 2027 இல் என்னால் தொடரக்கூடிய வேகத்தில் செல்வேன். எண் ${c.lp} எனக்கு நினைவூட்டுவது: ${lp[1]}.` + (c.lp === c.py ? '' : ` எண் ${c.py} நினைவூட்டுவது: ${py[1]}.`)],
+    ['My promise', 'என் உறுதி', 'When someone speaks to me, I will give them time to finish. When I make a promise, I will make room for it in my day.', 'ஒருவர் பேசும்போது அவர் சொல்லி முடிக்கும் வரை காத்திருப்பேன். வாக்குக் கொடுக்கும்போது அதை நிறைவேற்ற நேரம் ஒதுக்குவேன்.'],
+    ['My measure of change', 'என் மாற்றத்தின் அளவுகோல்', 'At the end of the year, I will ask who I helped, what I finished and which moments I remember. My choices give these numbers meaning.', 'ஆண்டின் முடிவில் யாருக்கு உதவினேன், எதை முடித்தேன், எந்தத் தருணங்கள் நினைவில் நிற்கின்றன என்று கேட்பேன். என் தேர்வுகளே இந்த எண்களுக்குப் பொருள் தருகின்றன.']]);
+
+  page('Sources and terms', 'ஆதாரங்களும் சொற்களும்', [
+    ['Terms', 'சொற்கள்', 'Lagna means rising sign. Rasi here means Moon sign. Nakshatra means lunar mansion. Lahiri is the sidereal reference used. Houses are whole signs.', 'லக்னம் என்பது உதய ராசி. இங்கு ராசி என்பது சந்திர ராசி. நட்சத்திரம் என்பது சந்திரன் இருக்கும் விண்பகுதி. லாஹிரி அயனாம்சம் பயன்படுத்தப்பட்டது.'],
+    ['Independent reading', 'தனிப்பட்ட கணக்கு', 'The positions are computed estimates and have not been checked by an astrologer. Modern numerology is separate from Hindu Jyotisha.', 'இவை கணினி வழித் தோராயக் கணக்குகள். ஜோதிடர் சரிபார்க்கவில்லை. நவீன எண் கணிதமும் இந்து ஜோதிடமும் வெவ்வேறானவை.'],
+    ['Scope', 'வரம்பு', 'This reading is for self-reflection and entertainment and is not medical, legal, financial or psychological advice.', 'இந்த வாசிப்பு சுயசிந்தனைக்கும் பொழுதுபோக்கிற்கும் மட்டுமே. இது மருத்துவ, சட்ட, நிதி அல்லது உளவியல் ஆலோசனை அல்ல.']], {src: SOURCES});
+
+  return {c, name: c.name, ta: c.ta, birthEn: [bEn, tmEn, c.pl[0]], birthTa: [bTa, tmTa, c.pl[1]], span: `Life overview ${c.Y} - 2026`, made: [day(made, 0), day(made, 1)], pages: P};
+}
+</script>
+<script>
+// Page behaviour: pack of five, form, reader and PDF.
+{
+const $ = i => document.getElementById(i), MAX = 6, DEADLINE = Date.UTC(2027, 2, 31, 16); // end of 31 March 2027, Malaysia time
+let KEY = 'edition-pack-2027', used = 0, unlocked = false, ownerDoc = null, skew = 0;
+const inClaude = !!window.claude?.use, closed = () => Date.now() + skew >= DEADLINE;
+const esc = s => String(s).replace(/[&<>"']/g, m => '&#' + m.charCodeAt(0) + ';');
+const SAMPLE = {id: 'sample', v: {name: 'Meena', ta: 'மீனா', date: '1990-04-14', time: '06:30', unknown: false, place: 'Ipoh, Perak, Malaysia'}, made: Date.now()};
+let family = '', pack = [], openId = 'sample', editing = null, ready = false, doc = null, owner = false, dl = null, ed = null, busy = false;
+
+$('f-place').innerHTML = '<option value="">Choose a town</option>' + PLACES.map(p => `<option>${esc(p[0])}</option>`).join('') + '<option value="other">Another town (enter details)</option>';
+
+const F = ['name', 'ta', 'date', 'time', 'place', 'pname', 'lat', 'lon', 'utc'];
+const readForm = () => { const v = {unknown: $('f-unknown').checked}; F.forEach(k => v[k] = $('f-' + k).value.trim()); return v; };
+function fillForm(v) { F.forEach(k => $('f-' + k).value = v[k] ?? ''); $('f-unknown').checked = !!v.unknown; sync(); }
+function problem(v) {
+  if (!letters(v.name || '')) return 'Enter the name in English letters. The name number needs them.';
+  if (!v.date || v.date < '1920-01-01' || v.date > '2026-12-31') return 'Enter a birth date from 1920 to 2026.';
+  if (!v.unknown && !v.time) return 'Enter the birth time, or tick that it is not known.';
+  if (!v.place) return 'Choose the birth place.';
+  if (v.place === 'other') {
+    const n = (x, m) => x !== '' && isFinite(+x) && Math.abs(+x) <= m;
+    if (!v.pname) return 'Enter the town and country.';
+    if (!n(v.lat, 66)) return 'Enter a latitude between -66 and 66.';
+    if (!n(v.lon, 180)) return 'Enter a longitude between -180 and 180.';
+    if (!n(v.utc, 14)) return 'Enter the hours from UTC, such as 5.5 for India.';
+  }
+  return '';
+}
+function sync() {
+  $('custom').hidden = $('f-place').value !== 'other';
+  $('f-time').disabled = $('f-unknown').checked;
+  $('f-date').disabled = !!editing;
+  $('ftitle').textContent = editing ? 'Correct this edition' : 'Make an edition';
+  $('cancel').hidden = !editing;
+  $('make').textContent = editing ? 'Save correction' : 'Generate edition';
+  $('make').disabled = !ready || (!editing && used >= MAX) || closed();
+  const v = readForm(), row = (a, b) => `<dt>${a}</dt><dd>${esc(b)}</dd>`;
+  if (problem(v)) { $('facts').innerHTML = ['Lagna', 'Rasi', 'Birth star', 'Life path', '2027 year'].map(x => row(x, '–')).join(''); $('warn').textContent = 'Fill in the form to see the chart. No place in the package is used until you generate.'; return; }
+  const c = calc(v);
+  $('facts').innerHTML = row('Lagna', c.unknown ? 'Needs a birth time' : `${SIGN[c.base][1]} (${SIGN[c.base][0]})`) + row('Rasi', `${SIGN[c.moon][1]} (${SIGN[c.moon][0]})`) + row('Birth star', `${NAK[c.nak][1]} (${NAK[c.nak][0]}), quarter ${c.pada}`) + row('Life path', c.lp) + row('2027 year', c.py);
+  $('warn').textContent = c.edge ? 'The lagna changes within ten minutes of this time. Confirm the time on the birth certificate.' : c.moonShift ? 'The Moon changed sign on this date, so the rasi needs a birth time.' : 'Compare with the family jathagam, if there is one, before you generate.';
+}
+function drawSlots() {
+  $('slots').innerHTML = Array.from({length: MAX}, (_, i) => { const e = pack[i];
+    return e ? `<button class="slot c${i % 3}" data-id="${esc(e.id)}" aria-pressed="${e.id === openId}"><b>${esc(e.v.name)}</b><i>2027</i><small>${+e.v.date.slice(8)} ${MON[+e.v.date.slice(5, 7) - 1][0]} ${+e.v.date.slice(0, 4)}</small></button>` : `<div class="slot empty"><i>${i + 1}</i><small>${i < used ? 'Used' : 'Ready to use'}</small></div>`; }).join('');
+  $('count').textContent = ready ? `${used} of ${MAX} editions made.` + (used >= MAX ? ' This package is full.' : ' Generate the rest by 31 March 2027.') : 'Opening the package…';
+  $('newpack').hidden = !(ready && pack.length && $('confirm').hidden);
+}
+const sect = (s, x) => `<section><h4><span>${esc(s[0])}</span><span lang="ta">${esc(s[1])}</span></h4><p>${esc(s[2])}</p><p lang="ta">${esc(s[3])}</p></section>`;
+const RING = [11, 0, 1, 2, 10, -1, 3, 9, 4, 8, 7, 6, 5]; // South Indian layout, -1 is the centre
+function drawBook() {
+  const e = pack.find(x => x.id === openId) || SAMPLE; openId = e.id; ed = buildEdition(e.v, e.made); ed.fam = e === SAMPLE ? '' : family;
+  const smp = e === SAMPLE, no = i => String(i + 3).padStart(2, '0');
+  $('rname').textContent = smp ? 'Sample edition' : ed.name;
+  $('rnote').textContent = smp ? 'Meena is an invented person. The sample does not use a place in the package.' : ed.birthEn.join(', ');
+  $('fix').hidden = smp || closed();
+  $('pdf').hidden = smp && !doc || !dl;
+  const foot = '<div class="foot"><a href="#contents">Contents / <span lang="ta">உள்ளடக்கம்</span></a></div>';
+  const top = n => `<div class="top"><span>${esc(ed.name)} / 2027</span><span>${n}</span></div>`;
+  $('book').innerHTML = `<article class="pg cover c0"><p>${ed.fam ? `The ${esc(ed.fam)} family` : 'Personal edition'}</p><p lang="ta">${ed.fam ? 'குடும்பப் பதிப்பு' : 'தனிப்பட்ட பதிப்பு'}</p><h3>${esc(ed.name)}</h3>${ed.ta !== ed.name ? `<p lang="ta"><b>${esc(ed.ta)}</b></p>` : ''}<div class="yr">2027</div><p>Hindu astrology and numerology</p><p lang="ta"><b>இந்து ஜோதிடமும் எண் கணிதமும்</b></p><hr><p>${ed.birthEn.map(esc).join(' / ')}</p><p lang="ta">${ed.birthTa.map(esc).join(' / ')}</p><hr><p>${ed.span}</p><p>Prepared ${ed.made[0]}</p></article>`
+    + `<article class="pg c1" id="contents">${top('02')}<h3>Contents</h3><p lang="ta">உள்ளடக்கம்</p><ul class="toc">${ed.pages.map((p, i) => `<li><a href="#page-${i + 3}"><b>${no(i)}</b><span>${esc(p.en)}</span><span lang="ta">${esc(p.ta)}</span></a></li>`).join('')}</ul></article>`
+    + ed.pages.map((p, i) => `<article class="pg c${(i + 2) % 3}" id="page-${i + 3}">${top(no(i))}<h3>${esc(p.en)}</h3><p lang="ta">${esc(p.ta)}</p>`
+      + (p.boxes ? `<div class="rasi" lang="ta">${RING.map(k => k < 0 ? `<div class="mid">${esc(ed.ta)}</div>` : `<div><b>${p.boxes[k].s}</b>${p.boxes[k].p.join(' ')}</div>`).join('')}</div>` : '')
+      + p.s.map(sect).join('') + (p.src ? `<div class="src">${p.src.map(s => `<a href="${s[1]}">${esc(s[0])}</a>`).join('')}</div>` : '') + foot + '</article>').join('');
+  $('pdfmsg').hidden = true; drawSlots();
+}
+
+// ---------- storage: private to the signed-in person, or this browser ----------
+const local = { get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }, set(x) { try { localStorage.setItem(KEY, JSON.stringify(x)); return true; } catch { return false; } } };
+async function save(next, fam = family, n = used) {
+  const x = {items: next, family: fam, used: n};
+  if (doc) await doc.set(x); else if (!local.set(x)) throw 0;
+  pack = next; family = fam; used = n;
+}
+const site = {save({filename, data}) { const a = document.createElement('a'), u = URL.createObjectURL(data); a.href = u; a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 6e4); }};
+const load = x => { pack = JSON.parse(JSON.stringify(x?.items || [])); family = x?.family || ''; used = Math.max(x?.used || 0, pack.length); };
+const hash = async c => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('edition-2027:' + c)))].map(b => b.toString(16).padStart(2, '0')).join('');
+function lock() { // after the deadline: no new editions, and birth details leave this device
+  $('closed').hidden = false; for (const i of ['gate', 'pack', 'maker', 'reader']) $(i).hidden = true;
+  try { Object.keys(localStorage).filter(k => k.startsWith('edition-pack-2027')).forEach(k => localStorage.removeItem(k)); } catch {}
+}
+function enter() {
+  unlocked = ready = true; $('gate').hidden = true; $('pack').hidden = $('maker').hidden = false;
+  $('p-family').value = family; $('p-family').disabled = false;
+  $('where').textContent = doc ? 'Your own package is saved to your Claude account and only you can read it.' : 'Names and birth details are kept in this browser only. Clearing the browser removes them, so download your PDFs.';
+  openId = pack.length ? pack[pack.length - 1].id : 'sample'; drawBook(); sync();
+}
+async function tryCode(raw, quiet) {
+  const c = raw.toUpperCase().replace(/[^A-Z0-9]/g, ''), h = c.length === 10 ? await hash(c) : '';
+  if (!CODE_HASHES.includes(h)) { if (!quiet) { $('g-err').textContent = 'That code is not right. Check it against your WhatsApp message.'; $('g-err').hidden = false; } return; }
+  KEY = 'edition-pack-2027-' + h.slice(0, 16); doc = null; load(local.get());
+  try { localStorage.setItem('edition-code-2027', c); } catch {}
+  enter();
+}
+async function boot() {
+  if (!inClaude) try { const d = Date.parse((await fetch(location.href, {method: 'HEAD', cache: 'no-store'})).headers.get('date')); if (d) skew = d - Date.now(); } catch {}
+  if (closed()) return lock();
+  let c = ''; try { c = localStorage.getItem('edition-code-2027') || ''; } catch {}
+  if (!inClaude) dl = site;
+  if (c) await tryCode(c, true);
+  if (!inClaude) return;
+  const use = n => Promise.race([claude.use(n), new Promise(r => setTimeout(r, 10000, null))]).catch(() => null);
+  use('downloads').then(x => { dl = x; drawBook(); });
+  const [db, user] = await Promise.all([use('db'), use('user')]);
+  try { owner = (await user?.isOwner()) ?? false; const id = await user?.id(); if (owner && db && id) ownerDoc = db.doc(`data/users/${id}/pack-2027`); } catch {}
+  $('g-owner').hidden = !ownerDoc;
+}
+$('gate').onsubmit = e => { e.preventDefault(); closed() ? lock() : tryCode($('g-code').value).catch(() => { $('g-err').textContent = 'This browser cannot open the package. Try Chrome or Safari.'; $('g-err').hidden = false; }); };
+$('g-code').oninput = () => $('g-err').hidden = true;
+$('g-owner').onclick = async () => {
+  try { const s = await ownerDoc.get(); if (!s.exists && s.metadata?.fromCache) throw 0; doc = ownerDoc; load(s.exists ? s.data() : null); enter(); }
+  catch { doc = null; $('g-err').textContent = 'Your package could not be opened. Try again.'; $('g-err').hidden = false; }
+};
+
+// ---------- events ----------
+$('form').addEventListener('input', () => { $('err').hidden = true; sync(); });
+$('form').addEventListener('submit', async ev => {
+  ev.preventDefault(); if (busy || !ready) return;
+  const v = readForm(), bad = problem(v), fail = m => { $('err').textContent = m; $('err').hidden = false; };
+  if (bad) return fail(bad);
+  if (closed()) { lock(); return; }
+  if (!editing && used >= MAX) return fail('This package is full.');
+  busy = true; $('make').disabled = true;
+  const id = editing || 'e' + Date.now().toString(36), made = Date.now();
+  try {
+    await save(editing ? pack.map(e => e.id === id ? {id, v, made} : e) : [...pack, {id, v, made}], $('p-family').value.trim(), editing ? used : used + 1);
+    openId = id; editing = null; fillForm({}); drawBook(); $('reader').scrollIntoView();
+  } catch { fail('This edition could not be saved, so none was used. Try again.'); }
+  busy = false; sync();
+});
+$('p-family').onchange = async () => { const f = $('p-family').value.trim(); if (busy || f === family) return; busy = true; try { await save(pack, f); drawBook(); } catch { $('count').textContent = 'The family name could not be saved. Try again.'; } busy = false; };
+$('fix').onclick = () => { editing = openId; fillForm(pack.find(e => e.id === openId).v); $('maker').scrollIntoView(); };
+$('cancel').onclick = () => { editing = null; fillForm({}); };
+$('slots').onclick = e => { const b = e.target.closest('[data-id]'); if (b) { openId = b.dataset.id; drawBook(); $('reader').scrollIntoView(); } };
+$('newpack').onclick = () => { $('ctext').textContent = doc ? 'This clears your own package so you can start again.' : 'This removes the names and birth details from this device. Download your PDFs first. Editions already made still count.'; $('confirm').hidden = false; drawSlots(); };
+$('nopack').onclick = () => { $('confirm').hidden = true; drawSlots(); };
+$('yespack').onclick = async () => { try { await save([], '', doc ? 0 : used); $('p-family').value = ''; $('confirm').hidden = true; editing = null; openId = 'sample'; fillForm({}); drawBook(); } catch { $('count').textContent = 'The details could not be deleted. Try again.'; } };
+
+// ---------- PDF: each page is drawn on a canvas so Tamil letters join correctly ----------
+const W = 550, H = 820, Q = 2.2, GREEN = '#24332a', RUST = '#8a3b26', RULE = '#c4ae88', BG = ['#fff0df', '#fff8da', '#eaf4e7'];
+const SANS = '"Noto Sans","Noto Sans Tamil",sans-serif', TAM = '"Noto Sans Tamil","Noto Sans",sans-serif', SERIF = 'Tinos,"Noto Sans Tamil",serif';
+function painter(g) {
+  const font = (sz, fam, b) => g.font = `${b ? 700 : 400} ${sz}px ${fam}`;
+  const text = (s, x, y, sz, fam, o = {}) => { font(sz, fam, o.b); if (o.max) while (g.measureText(s).width > o.max && sz > 6) font(sz -= .5, fam, o.b); g.fillStyle = o.c || GREEN; g.textAlign = o.a || 'left'; g.fillText(s, x, y); return sz; };
+  const wrap = (s, w, sz, fam) => { font(sz, fam); const out = []; let l = ''; for (const k of s.split(' ')) { const n = l ? l + ' ' + k : k; if (g.measureText(n).width > w && l) { out.push(l); l = k; } else l = n; } return out.concat(l); };
+  const rule = (y, c = RULE) => { g.fillStyle = c; g.fillRect(34, y, W - 68, .8); };
+  return {text, wrap, rule};
+}
+function paint(cv, i, links) {
+  const g = cv.getContext('2d'); g.setTransform(Q, 0, 0, Q, 0, 0); g.fillStyle = BG[i % 3]; g.fillRect(0, 0, W, H);
+  const {text, wrap, rule} = painter(g), mid = W / 2, w = W - 68, ce = {a: 'center', max: w};
+  if (!i) {
+    text(ed.fam ? `THE ${ed.fam.toUpperCase()} FAMILY` : 'PERSONAL EDITION', mid, 55, 12, SANS, ce); text(ed.fam ? 'குடும்பப் பதிப்பு' : 'தனிப்பட்ட பதிப்பு', mid, 76, 12.5, TAM, ce);
+    text(ed.name, mid, 152, 60, SERIF, ce); if (ed.ta !== ed.name) text(ed.ta, mid, 200, 29, TAM, {...ce, b: 1});
+    text('2027', mid, 345, 122, SERIF, {...ce, c: RUST}); text('Hindu astrology and numerology', mid, 396, 28, SERIF, ce); text('இந்து ஜோதிடமும் எண் கணிதமும்', mid, 435, 20, TAM, {...ce, b: 1, c: RUST});
+    rule(480); text(ed.birthEn.join('  /  '), mid, 526, 14, SANS, ce); text(ed.birthTa.join('  /  '), mid, 555, 13.5, TAM, ce); rule(585);
+    text(ed.span, mid, 620, 12.5, SANS, ce); text('வாழ்க்கைப் பார்வை', mid, 641, 12.5, TAM, ce); text('1 January - 31 December 2027', mid, 668, 20, SERIF, ce); text('1 ஜனவரி முதல் 31 டிசம்பர் 2027 வரை', mid, 696, 13.5, TAM, ce);
+    text('Prepared ' + ed.made[0], mid, 770, 10.5, SANS, ce); text(ed.made[1], mid, 790, 10.5, TAM, ce); return;
+  }
+  text(`${ed.name}  /  2027`, 34, 34, 10.5, SANS, {b: 1, c: RUST, max: 400}); text(String(i + 1).padStart(2, '0'), W - 34, 34, 11, SANS, {b: 1, a: 'right'}); rule(50);
+  if (i === 1) {
+    text('Contents', 34, 95, 33, SERIF); text('உள்ளடக்கம்', 282, 95, 19, TAM, {b: 1, c: RUST});
+    ed.pages.forEach((p, k) => { const y = 133 + k * 33; text(String(k + 3).padStart(2, '0'), 34, y, 11.5, SANS, {b: 1, c: RUST}); text(p.en, 72, y, 14, SANS, {max: 200}); text(p.ta, 284, y, 12.5, TAM, {max: 232}); links.push([34, y - 18, w, 28, k + 3]); }); return;
+  }
+  const p = ed.pages[i - 2], n = p.s.length;
+  text(p.en, 34, 94, 32, SERIF, {max: w}); text(p.ta, 34, 126, 20, TAM, {b: 1, c: RUST, max: w});
+  let y0 = 150; const bottom = p.src ? 668 : 764;
+  if (p.boxes) {
+    const s = 108, x0 = (W - 4 * s) / 2, pos = [[0, 1], [0, 2], [0, 3], [1, 3], [2, 3], [3, 3], [3, 2], [3, 1], [3, 0], [2, 0], [1, 0], [0, 0]]; g.lineWidth = .9;
+    p.boxes.forEach((b, k) => { const x = x0 + pos[k][1] * s, y = y0 + pos[k][0] * s; g.strokeStyle = RUST; g.strokeRect(x, y, s, s); text(b.s, x + 7, y + 18, 11, TAM, {c: RUST, max: s - 14}); for (let r = 0; r < b.p.length; r += 3) text(b.p.slice(r, r + 3).join('  '), x + s / 2, y + 48 + r / 3 * 22, 16, TAM, {b: 1, a: 'center', max: s - 10}); });
+    text(ed.ta, mid, y0 + 2 * s - 2, 24, TAM, {a: 'center', b: 1, max: 2 * s - 20}); text('ராசி', mid, y0 + 2 * s + 26, 15, TAM, {a: 'center', c: RUST}); y0 += 4 * s + 22;
+  }
+  let z = 14, rows, tot; // shrink only if a page is too full
+  do { rows = p.s.map(s => [wrap(s[2], w, z, SANS), wrap(s[3], w, z - .3, TAM)]); tot = rows.reduce((a, r) => a + 30 + r[0].length * z * 1.35 + 5 + r[1].length * z * 1.48, 0); } while (tot + n * 8 > bottom - y0 && (z -= .25) > 9);
+  const gap = Math.min(48, (bottom - y0 - tot) / n); let y = y0;
+  p.s.forEach((s, k) => { rule(y); text(s[0], 34, y + 23, 12.5, SANS, {b: 1, c: RUST, max: 240}); text(s[1], 284, y + 23, 11.5, TAM, {b: 1, c: RUST, max: 232}); let q = y + 30 + z * .95;
+    for (const l of rows[k][0]) { text(l, 34, q, z, SANS); q += z * 1.35; } q += 5; for (const l of rows[k][1]) { text(l, 34, q, z - .3, TAM); q += z * 1.48; }
+    y += 30 + rows[k][0].length * z * 1.35 + 5 + rows[k][1].length * z * 1.48 + gap; });
+  p.src?.forEach((s, k) => { const x = k % 2 ? 284 : 34, yy = 700 + (k >> 1) * 22; text(s[0], x, yy, 10.5, SANS, {b: 1, c: RUST, max: 234}); links.push([x, yy - 13, 234, 19, s[1]]); });
+  rule(770); text('Contents  /', 34, 796, 10.5, SANS, {b: 1}); text('உள்ளடக்கம்', 106, 796, 10.5, TAM, {b: 1}); links.push([34, 780, 160, 24, 2]);
+}
+const lib = () => window.jspdf ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
+async function makePdf(tell) {
+  await lib(); const t = 'Aa°′“ அஆகேஜோஸ்';
+  await Promise.all([`400 14px "Noto Sans"`, `700 14px "Noto Sans"`, `400 14px "Noto Sans Tamil"`, `700 14px "Noto Sans Tamil"`, `400 14px Tinos`].map(f => document.fonts.load(f, t)));
+  const pdf = new jspdf.jsPDF({unit: 'pt', format: [W, H], compress: true}), n = ed.pages.length + 2, cv = document.createElement('canvas'); cv.width = W * Q; cv.height = H * Q;
+  const L = [];
+  for (let i = 0; i < n; i++) { if (i) pdf.addPage([W, H]); L[i] = []; paint(cv, i, L[i]); pdf.addImage(cv.toDataURL('image/jpeg', .86), 'JPEG', 0, 0, W, H); tell(i + 1, n); await new Promise(r => setTimeout(r)); }
+  L.forEach((a, i) => { pdf.setPage(i + 1); a.forEach(([x, y, w, h, to]) => pdf.link(x, y, w, h, typeof to === 'number' ? {pageNumber: to} : {url: to})); });
+  pdf.setProperties({title: `${ed.name} 2027`, subject: 'Hindu astrology and numerology'});
+  return pdf.output('blob');
+}
+window.makePdf = makePdf;
+$('pdf').onclick = async () => {
+  if (busy) return; busy = true; const m = $('pdfmsg'); m.hidden = false; $('pdf').disabled = true;
+  try {
+    const name = letters(ed.name).slice(0, 30), b = await makePdf((i, n) => m.textContent = `Preparing page ${i} of ${n}…`);
+    m.textContent = inClaude ? 'Confirm the download when Claude asks.' : 'Saving your PDF…'; await dl.save({filename: `${name}_2027.pdf`, data: b}); m.textContent = inClaude ? 'PDF ready.' : 'PDF saved to your downloads. If you do not see it, open this page in Chrome or Safari and try again.';
+  } catch (e) { m.textContent = e?.code === 'declined' ? 'Download cancelled.' : e?.code === 'host_unavailable' ? 'This app cannot save files. Open the page in a browser to download.' : 'The PDF could not be made. Check your connection and try again.'; }
+  busy = false; $('pdf').disabled = false;
+};
+
+function start(s) { if (s?.form) { editing = s.editing || null; fillForm(s.form); } if (s?.fam) $('p-family').value = s.fam; if (s?.openId) openId = s.openId; sync(); boot(); }
+drawBook(); sync();
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({form: readForm(), editing, openId, fam: $('p-family').value}));
+hot?.ready ? hot.ready(start) : start(hot?.data);
+}
+</script>
+</body>
+</html>
